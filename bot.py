@@ -177,12 +177,12 @@ def sauvegarder_etat(etat: dict) -> None:
 
 AIDE_COMMANDES = (
     "Commandes du bot :\n"
-    "/etat — état des 6 slots (+ pauses)\n"
-    "/ouvrir SLOT preset SENS lot PE SL TP — déclarer un trade ouvert\n"
+    "/etat - état des 6 slots (+ pauses)\n"
+    "/ouvrir SLOT preset SENS lot PE SL TP - déclarer un trade ouvert\n"
     "   ex : /ouvrir XAU_A scalping SELL 0.04 3632.91 3702 3565\n"
-    "/liberer SLOT — libérer un slot (ex : /liberer BTC_B)\n"
-    "/reprendre — annuler toutes les pauses\n"
-    "/aide — cette liste\n"
+    "/liberer SLOT - libérer un slot (ex : /liberer BTC_B)\n"
+    "/reprendre - annuler toutes les pauses\n"
+    "/aide - cette liste\n"
     "Slots : XAU_A/B/C (gold), BTC_A/B/C (bitcoin)"
 )
 
@@ -492,7 +492,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
                      "entry": f["entry"]})
             etat["fermetures_auto"].pop(cle, None)
             log.info(f"↩️ Fermeture automatique annulée : {cle} → OUVERT")
-            await _maj_bouton("↩️ Annulé — slot réoccupé")
+            await _maj_bouton("↩️ Annulé - slot réoccupé")
 
         elif data.startswith("ferme:"):
             cle  = data[6:]
@@ -1254,7 +1254,7 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
         ok_journal = statut_journal != "echec"
         nom = nom_lisible_slot(cle, slot)
         actif_txt = "XAUUSD" if cle.startswith("XAU") else "BTC/USD"
-        texte = (f"{'✅' if issue == 'TP' else '❌'} {actif_txt} {slot['direction']} {slot['lot']:.2f} — {sg['resultat']}\n"
+        texte = (f"{'✅' if issue == 'TP' else '❌'} {actif_txt} {slot['direction']} {slot['lot']:.2f} - {sg['resultat']}\n"
                  f"{nom}\n"
                  f"PE : {fmt_num(slot['entry'])}\n"
                  f"SL : {fmt_num(slot['sl'])}\n"
@@ -1266,7 +1266,7 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
             res = await tg_post("sendMessage", {
                 "chat_id": TELEGRAM_CHAT, "text": texte,
                 "reply_markup": {"inline_keyboard": [[
-                    {"text": "↩️ Annuler (trade encore ouvert)", "callback_data": f"annule_auto:{cle}"}]]},
+                    {"text": "Annuler", "callback_data": f"annule_auto:{cle}"}]]},
             })
             mid = res["result"]["message_id"]
         except Exception as e:
