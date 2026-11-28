@@ -175,6 +175,18 @@ def sauvegarder_etat(etat: dict) -> None:
     log.info("💾 État sauvegardé dans state.json")
 
 
+AIDE_COMMANDES = (
+    "Commandes du bot :\n"
+    "/etat — état des 6 slots (+ pauses)\n"
+    "/ouvrir SLOT preset SENS lot PE SL TP — déclarer un trade ouvert\n"
+    "   ex : /ouvrir XAU_A scalping SELL 0.04 3632.91 3702 3565\n"
+    "/liberer SLOT — libérer un slot (ex : /liberer BTC_B)\n"
+    "/reprendre — annuler toutes les pauses\n"
+    "/aide — cette liste\n"
+    "Slots : XAU_A/B/C (gold), BTC_A/B/C (bitcoin)"
+)
+
+
 def mettre_en_pause(etat: dict, cle: str) -> None:
     """Évite de redemander (et de consommer) un signal sur ce slot juste après un refus / une expiration."""
     minutes = PAUSE_PAR_LETTRE.get(cle.split("_")[-1], PAUSE_APRES_REFUS_MIN)
@@ -387,7 +399,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
                     if pz:
                         rep += "\n⏸️ En pause : " + ", ".join(pz)
                 else:
-                    rep = "Commandes : /etat, /liberer BTC_B, /ouvrir XAU_A short-term SELL 0.04 3605.66 3667 3545, /reprendre"
+                    rep = AIDE_COMMANDES
                 log.info(f"⌨️ Commande : {txt}")
                 try:
                     await tg_post("sendMessage", {"chat_id": TELEGRAM_CHAT, "text": rep})
