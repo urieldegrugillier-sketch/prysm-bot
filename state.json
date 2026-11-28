@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358586,
+  "telegram_offset": 933358587,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -41,7 +41,7 @@
       "signaux_connus": []
     },
     "BTC_A": {
-      "etat": "ALERTÉ",
+      "etat": "OUVERT",
       "preset": "scalping",
       "signal_id": "bd0b89b7-7bd6-4b82-938b-a00a4d13ad88",
       "direction": "SELL",
