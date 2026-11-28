@@ -34,7 +34,9 @@ MODE_CLICS    = (os.environ.get("MODE") or "") == "clics"
 RELAIS_URL    = (os.environ.get("RELAIS_URL") or "").rstrip("/")
 RELAIS_SECRET = os.environ.get("RELAIS_SECRET") or ""
 DUREE_ALERTE_MIN = 120   # une alerte sans réponse reste valable 2 h
-PAUSE_APRES_REFUS_MIN = 90   # après NON ou alerte expirée : pas de nouvelle demande (crédit) sur ce slot pendant 1 h 30
+# Pause après un NON ou une alerte expirée (pas de nouvelle demande / crédit sur ce slot), selon le type de trade :
+PAUSE_PAR_LETTRE = {"A": 30, "B": 90, "C": 180}   # A = scalp/short-term/news, B = intraday/intra-swing, C = swing/position (minutes)
+PAUSE_APRES_REFUS_MIN = 90   # valeur par défaut si la lettre est inconnue
 MAX_AGE_SHORT = int((os.environ.get("MAX_AGE_SHORT") or "90"))    # minutes
 MAX_AGE_MID   = int((os.environ.get("MAX_AGE_MID") or "360"))   # minutes
 MAX_AGE_LONG  = int((os.environ.get("MAX_AGE_LONG") or "1440"))  # minutes
@@ -175,7 +177,8 @@ def sauvegarder_etat(etat: dict) -> None:
 
 def mettre_en_pause(etat: dict, cle: str) -> None:
     """Évite de redemander (et de consommer) un signal sur ce slot juste après un refus / une expiration."""
-    etat.setdefault("pauses", {})[cle] = (datetime.utcnow() + timedelta(minutes=PAUSE_APRES_REFUS_MIN)).isoformat()
+    minutes = PAUSE_PAR_LETTRE.get(cle.split("_")[-1], PAUSE_APRES_REFUS_MIN)
+    etat.setdefault("pauses", {})[cle] = (datetime.utcnow() + timedelta(minutes=minutes)).isoformat()
 
 
 def en_pause(etat: dict, cle: str) -> bool:
@@ -447,7 +450,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
             if slot["etat"] == "ALERTÉ" and slot.get("message_id") == msg_id:
                 liberer_slot(slot)
                 mettre_en_pause(etat, cle)
-                log.info(f"❌ Slot {cle} → LIBRE (refusé, pause {PAUSE_APRES_REFUS_MIN} min)")
+                log.info(f"❌ Slot {cle} → LIBRE (refusé, mis en pause)")
             elif slot.get("message_id") == msg_id and slot["etat"] == "OUVERT":
                 log.info(f"ℹ️ NON ignoré : trade déjà ouvert sur {cle}")
                 continue
