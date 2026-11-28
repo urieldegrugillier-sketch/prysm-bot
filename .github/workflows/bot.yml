@@ -1,0 +1,104 @@
+name: Prysm Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "complet = clics Telegram + signaux ; clics = clics Telegram seulement (rapide)"
+        required: false
+        default: "complet"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prysm-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      PRYSM_EMAIL:    ${{ secrets.PRYSM_EMAIL }}
+      PRYSM_PASSWORD: ${{ secrets.PRYSM_PASSWORD }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT:  ${{ secrets.TELEGRAM_CHAT }}
+      BALANCE:        ${{ vars.BALANCE }}
+      RISK_PCT:       ${{ vars.RISK_PCT }}
+      DRY_RUN:        ${{ vars.DRY_RUN }}
+      MAX_AGE_SHORT:  ${{ vars.MAX_AGE_SHORT }}
+      MAX_AGE_MID:    ${{ vars.MAX_AGE_MID }}
+      MAX_AGE_LONG:   ${{ vars.MAX_AGE_LONG }}
+      MODE:           ${{ inputs.mode }}
+      RELAIS_URL:     ${{ vars.RELAIS_URL }}
+      RELAIS_SECRET:  ${{ secrets.RELAIS_SECRET }}
+
+    steps:
+      - name: Récupérer le code (branche principale)
+        uses: actions/checkout@v4
+
+      - name: Récupérer state.json (branche state)
+        run: |
+          git fetch origin state --depth=1 2>/dev/null || true
+          git show origin/state:state.json > state.json 2>/dev/null || echo '{}' > state.json
+
+      - name: Configurer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances Python
+        run: pip install playwright httpx
+
+      - name: Cache navigateur Playwright
+        if: inputs.mode != 'clics'
+        id: cache-playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}
+
+      - name: Installer Playwright Chromium (premier lancement)
+        if: inputs.mode != 'clics' && steps.cache-playwright.outputs.cache-hit != 'true'
+        run: playwright install --with-deps chromium
+
+      - name: Installer les dépendances système Playwright (depuis cache)
+        if: inputs.mode != 'clics' && steps.cache-playwright.outputs.cache-hit == 'true'
+        run: playwright install-deps chromium
+
+      - name: Lancer le bot
+        run: python bot.py
+
+      - name: Capture de debug (si échec)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-login
+          path: debug_login.png
+          if-no-files-found: ignore
+
+      - name: Pousser state.json sur la branche state
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Mettre state.json à l'abri avant de changer de branche
+          cp state.json "$RUNNER_TEMP/state.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/state.json"
+          rm -f state.json
+
+          # Basculer sur la branche state (ou la créer orpheline si elle n'existe pas)
+          git fetch origin state --depth=1 2>/dev/null || true
+          if git show-ref --verify --quiet refs/remotes/origin/state; then
+            git checkout -f -B state origin/state
+          else
+            git checkout --orphan state
+            git rm -rf . --quiet 2>/dev/null || true
+          fi
+
+          cp "$RUNNER_TEMP/state.json" state.json
+          git add state.json
+          git diff --staged --quiet || git commit -m "chore: mise à jour state [skip ci]"
+          git push origin state
