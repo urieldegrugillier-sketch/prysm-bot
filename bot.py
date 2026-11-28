@@ -182,6 +182,7 @@ AIDE_COMMANDES = (
     "   ex : /ouvrir XAU_A scalping SELL 0.04 3632.91 3702 3565\n"
     "/liberer SLOT - libérer un slot (ex : /liberer BTC_B)\n"
     "/reprendre - annuler toutes les pauses\n"
+    "/test - envoie 2 alertes d'exemple (BUY et SELL)\n"
     "/aide - cette liste\n"
     "Slots : XAU_A/B/C (gold), BTC_A/B/C (bitcoin)"
 )
@@ -191,6 +192,16 @@ def mettre_en_pause(etat: dict, cle: str) -> None:
     """Évite de redemander (et de consommer) un signal sur ce slot juste après un refus / une expiration."""
     minutes = PAUSE_PAR_LETTRE.get(cle.split("_")[-1], PAUSE_APRES_REFUS_MIN)
     etat.setdefault("pauses", {})[cle] = (datetime.utcnow() + timedelta(minutes=minutes)).isoformat()
+
+
+def minutes_restantes(etat: dict, cle: str) -> str:
+    """Temps de pause restant, ex. '25 min' ou '1 h 05'."""
+    try:
+        reste = datetime.fromisoformat(etat["pauses"][cle]) - datetime.utcnow()
+        m = max(1, int(reste.total_seconds() // 60) + 1)
+    except Exception:
+        return "?"
+    return f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} min"
 
 
 def en_pause(etat: dict, cle: str) -> bool:
@@ -391,13 +402,31 @@ async def traiter_updates_telegram(etat: dict) -> None:
                 elif cmd == "/reprendre":
                     etat["pauses"] = {}
                     rep = "Pauses supprimées : tous les slots libres peuvent redemander un signal."
+                elif cmd == "/test":
+                    exemples = [("BTC/USD", "BUY", 0.47, 59039.03, 58420.0, 60465.0, "A", "Short-Term"),
+                                ("XAUUSD", "SELL", 0.04, 3632.91, 3702.0, 3565.0, "B", "Intraday")]
+                    for pre, d, lot_t, pe_t, sl_t, tp_t, let, nom in exemples:
+                        try:
+                            await tg_post("sendMessage", {
+                                "chat_id": TELEGRAM_CHAT,
+                                "text": (f"{pre} {pastille(d)} {d} {lot_t:.2f}\nPE : {fmt_num(pe_t)}\nSL : {fmt_num(sl_t)}\n"
+                                         f"TP : {fmt_num(tp_t)}\nSlot {let} · {nom}\n🧪 Exemple, aucun effet"),
+                                "reply_markup": {"inline_keyboard": [[
+                                    {"text": "✅ OUI", "callback_data": "noop"},
+                                    {"text": "❌ NON", "callback_data": "noop"}]]},
+                            })
+                        except Exception as e:
+                            log.warning(f"⚠️ Envoi du test impossible : {e}")
+                    rep = "Deux alertes d'exemple envoyées (BUY et SELL). Les boutons ne font rien."
                 elif cmd == "/etat":
                     rep = "\n".join(
                         f"{k} : {v['etat']}" + (f" ({v.get('preset')} {v.get('direction')})" if v['etat'] != 'LIBRE' else "")
                         for k, v in etat["slots"].items())
                     pz = [k for k in (etat.get("pauses") or {}) if en_pause(etat, k)]
                     if pz:
-                        rep += "\n⏸️ En pause : " + ", ".join(pz)
+                        rep += "\n⏸️ En pause :"
+                        for k in pz:
+                            rep += f"\n{k} : {minutes_restantes(etat, k)}"
                 else:
                     rep = AIDE_COMMANDES
                 log.info(f"⌨️ Commande : {txt}")
