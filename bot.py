@@ -379,7 +379,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
                         try:
                             await tg_post("sendMessage", {
                                 "chat_id": TELEGRAM_CHAT,
-                                "text": (f"{pastille(direction)} {actif_txt} {direction} {lot_m:.2f}\nPE : {fmt_num(pe_m)}\n"
+                                "text": (f"{actif_txt} {pastille(direction)} {direction} {lot_m:.2f}\nPE : {fmt_num(pe_m)}\n"
                                          f"SL : {fmt_num(sl_m)}\nTP : {fmt_num(tp_m)}\n"
                                          f"Slot {cle.split('_')[1]} · {PRESET_DISPLAY[preset]}"),
                                 "reply_markup": {"inline_keyboard": [[
@@ -1006,7 +1006,7 @@ async def envoyer_alerte(
     cle        = cle_slot(actif, lettre)
 
     texte = (
-        f"{pastille(direction)} {prefixe} {direction} {lot:.2f}\n"
+        f"{prefixe} {pastille(direction)} {direction} {lot:.2f}\n"
         f"PE : {fmt_num(entry)}\n"
         f"SL : {fmt_num(sl_r)}\n"
         f"TP : {fmt_num(tp_r)}\n"
