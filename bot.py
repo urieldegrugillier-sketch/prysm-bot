@@ -1182,7 +1182,11 @@ async def ajouter_au_journal(page: Page, cle: str, slot: dict, sortie: float) ->
         await page.get_by_label("Setup", exact=True).fill(f"{PRESET_DISPLAY.get(slot.get('preset'), slot.get('preset'))} (bot)")
         await page.get_by_role("button", name=re.compile(r"^\s*log trade\s*$", re.I)).last.click(timeout=8_000)
         await page.wait_for_timeout(2000)
-        return await page.get_by_label("Asset", exact=True).count() == 0
+        # vérification : on relit le journal et on cherche la ligne créée (le formulaire peut rester affiché)
+        lignes = await lire_lignes_journal(page)
+        tol = max(1.0, slot["entry"] * 0.0002)
+        return any(l["actif"] == actif and l["direction"] == slot["direction"] and abs(l["entry"] - slot["entry"]) <= tol
+                   for l in lignes)
     except Exception as e:
         log.warning(f"   ⚠️ Journal : ajout impossible ({e})")
         return False
