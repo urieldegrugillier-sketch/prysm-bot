@@ -41,16 +41,16 @@
       "signaux_connus": []
     },
     "BTC_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "1634f62e-078d-442f-805b-78581b10e4ba",
-      "direction": "SELL",
-      "entry": 59039.03,
-      "tp": 58465.0,
-      "sl": 59620.0,
-      "lot": 0.47,
-      "heure": "2026-11-28T11:32:30.828589",
-      "message_id": 153,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba"
@@ -93,24 +93,25 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "scalping",
-        "signal_id": "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
+        "signal_id": "1634f62e-078d-442f-805b-78581b10e4ba",
         "direction": "SELL",
-        "entry": 59697.42,
-        "tp": 59200.0,
-        "sl": 60200.0,
-        "lot": 0.55,
-        "heure": "2026-11-28T08:08:33.404791",
-        "message_id": 128
+        "entry": 59039.03,
+        "tp": 58465.0,
+        "sl": 59620.0,
+        "lot": 0.47,
+        "heure": "2026-11-28T11:32:30.828589",
+        "message_id": 153,
+        "derniere_alerte": null
       },
-      "message_id": 150,
-      "entry": 59697.42,
-      "exit": 59200.0,
-      "journal": false,
-      "sid": "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
+      "message_id": 154,
+      "entry": 59039.03,
+      "exit": 59620.0,
+      "journal": true,
+      "sid": "1634f62e-078d-442f-805b-78581b10e4ba",
       "direction": "SELL"
     }
   },
   "pauses": {
-    "BTC_A": "2026-11-28T11:14:01.194736"
+    "BTC_A": "2026-11-28T18:01:41.683214"
   }
 }
