@@ -13,6 +13,7 @@ import logging
 import math
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timedelta
 
@@ -1396,7 +1397,14 @@ async def reouvrir_journal_seul(etat: dict) -> None:
     """Mode clics : après un « Annuler », connexion rapide à Prysm pour rouvrir la ligne du journal."""
     log.info(f"📒 {len(etat['journal_a_rouvrir'])} entrée(s) du journal à rouvrir - connexion à Prysm")
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
+        args = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
+        try:
+            browser = await pw.chromium.launch(headless=True, args=args)
+        except Exception:
+            # mode clics : le workflow n'installe pas Chromium -> on l'installe ici, seulement dans ce cas rare
+            log.info("⬇️ Chromium absent (mode clics) - installation, environ 1 minute")
+            await asyncio.to_thread(subprocess.run, ["playwright", "install", "--with-deps", "chromium"], check=False)
+            browser = await pw.chromium.launch(headless=True, args=args)
         context = await browser.new_context(
             viewport={"width": 1280, "height": 800}, timezone_id="Europe/Paris", locale="en-US",
             user_agent=("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"),
@@ -1427,7 +1435,10 @@ async def main() -> None:
     if MODE_CLICS:
         log.info("⚡ Mode clics : pas de demande de signal")
         if etat.get("journal_a_rouvrir") and not DRY_RUN:
-            await reouvrir_journal_seul(etat)
+            try:
+                await reouvrir_journal_seul(etat)
+            except Exception as e:
+                log.warning(f"⚠️ Réouverture du journal impossible ce run ({e}) - réessai au prochain run complet")
         sauvegarder_etat(etat)
         return
 
