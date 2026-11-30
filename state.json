@@ -12,7 +12,8 @@
       "lot": 0.04,
       "heure": "2026-11-28T08:12:16.502932",
       "message_id": null,
-      "signaux_connus": []
+      "signaux_connus": [],
+      "expire_notifie": true
     },
     "XAU_B": {
       "etat": "OUVERT",
