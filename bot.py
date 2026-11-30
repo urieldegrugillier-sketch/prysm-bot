@@ -515,10 +515,14 @@ async def traiter_updates_telegram(etat: dict) -> None:
             slot["etat"] = "OUVERT"
             slot["signaux_connus"] = connus
             (etat.get("pauses") or {}).pop(cle, None)
-            if f.get("journal"):
-                etat.setdefault("journal_a_rouvrir", []).append(
-                    {"cle": cle, "sid": f.get("sid"), "direction": f.get("direction") or slot.get("direction"),
-                     "entry": f["entry"]})
+            etat.setdefault("journal_a_rouvrir", []).append(
+                {"cle": cle, "sid": f.get("sid"), "direction": f.get("direction") or slot.get("direction"),
+                 "entry": f["entry"]})
+            ignores = etat.setdefault("signaux_ignores", [])
+            for x in (f.get("sid"), f.get("prysm_id")):
+                if x and x not in ignores:
+                    ignores.append(x)
+            del ignores[:-50]
             etat["fermetures_auto"].pop(cle, None)
             log.info(f"↩️ Fermeture automatique annulée : {cle} → OUVERT")
             await _maj_bouton("↩️ Annulé - slot réoccupé")
@@ -1254,8 +1258,8 @@ async def journal_rouvrir(page: Page, item: dict) -> bool:
         lignes = await lire_lignes_journal(page)
         l = trouver_ligne(lignes, item["cle"], item.get("sid"), item["direction"], item["entry"])
         if not l:
-            log.warning("   ⚠️ Journal : entrée à rouvrir introuvable")
-            return False
+            log.warning("   ⚠️ Journal : entrée à rouvrir introuvable (rien à faire)")
+            return True
         if l["ouvert"]:
             return True
         return await _editer_ligne(page, l["i"], {"Exit": "", "Closed at": ""})
@@ -1301,8 +1305,8 @@ async def fermer_via_journal(page: Page, etat: dict, expires: set) -> None:
                 log.error(f"❌ Envoi notification fermeture (journal) : {e}")
             etat.setdefault("fermetures_auto", {})[cle] = {
                 "slot": copy.deepcopy({k: v for k, v in slot.items() if k not in ("anciennes_alertes", "signaux_connus")}),
-                "message_id": mid, "entry": slot["entry"], "exit": None, "journal": False,
-                "sid": slot.get("signal_id"), "direction": slot["direction"],
+                "message_id": mid, "entry": slot["entry"], "exit": None, "journal": True,
+                "sid": slot.get("signal_id") or l.get("sid"), "direction": slot["direction"],
             }
             liberer_slot(slot)
             mettre_en_pause(etat, cle)
@@ -1343,6 +1347,9 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
         if not sg:
             log.info(f"   ❔ {cle} : aucun signal Prysm correspondant (entrée {slot.get('entry')}, {slot.get('direction')})")
             continue
+        if sg["id"] in (etat.get("signaux_ignores") or []):
+            log.info(f"   🙈 {cle} : signal Prysm {sg['id'][:8]} ignoré (fermeture annulée par toi)")
+            continue
         if sg["resultat"] not in ("TP HIT", "SL HIT"):
             log.info(f"   ⏳ {cle} : signal trouvé, résultat = {sg['resultat'] or 'en cours'}")
             if sg["resultat"] == "EXPIRED":
@@ -1377,7 +1384,7 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
         etat.setdefault("fermetures_auto", {})[cle] = {
             "slot": copy.deepcopy({k: v for k, v in slot.items() if k not in ("anciennes_alertes", "signaux_connus")}),
             "message_id": mid, "entry": slot["entry"], "exit": sortie, "journal": ok_journal,
-            "sid": slot.get("signal_id"), "direction": slot["direction"],
+            "sid": slot.get("signal_id"), "prysm_id": sg["id"], "direction": slot["direction"],
         }
         liberer_slot(slot)
         mettre_en_pause(etat, cle)
