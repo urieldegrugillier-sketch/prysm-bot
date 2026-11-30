@@ -20,17 +20,19 @@
       "derniere_alerte": null
     },
     "XAU_B": {
-      "etat": "OUVERT",
-      "preset": "intraday",
+      "etat": "LIBRE",
+      "preset": null,
       "signal_id": null,
-      "direction": "SELL",
-      "entry": 3629.26,
-      "tp": 3499.0,
-      "sl": 3734.0,
-      "lot": 0.03,
-      "heure": "2026-11-28T08:12:17.297069",
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
       "message_id": null,
-      "signaux_connus": []
+      "signaux_connus": [],
+      "anciennes_alertes": {},
+      "derniere_alerte": null
     },
     "XAU_C": {
       "etat": "OUVERT",
@@ -118,9 +120,30 @@
       "journal": true,
       "sid": "66712b09-00a5-450d-8637-1b7836b18007",
       "direction": "SELL"
+    },
+    "XAU_B": {
+      "slot": {
+        "etat": "OUVERT",
+        "preset": "intraday",
+        "signal_id": null,
+        "direction": "SELL",
+        "entry": 3629.26,
+        "tp": 3499.0,
+        "sl": 3734.0,
+        "lot": 0.03,
+        "heure": "2026-11-28T08:12:17.297069",
+        "message_id": null
+      },
+      "message_id": 178,
+      "entry": 3629.26,
+      "exit": 3734.0,
+      "journal": true,
+      "sid": null,
+      "direction": "SELL"
     }
   },
   "pauses": {
-    "BTC_A": "2026-11-29T14:01:31.662109"
+    "BTC_A": "2026-11-29T14:01:31.662109",
+    "XAU_B": "2026-11-30T16:32:00.881991"
   }
 }
