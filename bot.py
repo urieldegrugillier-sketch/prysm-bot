@@ -1160,12 +1160,23 @@ async def lire_lignes_journal(page: Page) -> list[dict]:
     })""", SEL_EDIT)
     lignes = []
     for b in brut:
-        m = re.search(r"(BUY|SELL)\s+([\d,\.]+)\s*→\s*([\d,\.]+|—)", b["texte"])
+        m = re.search(r"(BUY|SELL)\s+([\d,\.]+)\s*→\s*([\d,\.]+|—)(.*)$", b["texte"])
         if not m:
             continue
+        reste = m.group(4) or ""
+        mi = re.search(r"\b(WIN|LOSS|BE|BREAKEVEN|OPEN)\b", reste)
+        mr = re.search(r"(-?\d+(?:\.\d+)?)R\b", reste)
+        mp = re.search(r"([+\-]\$[\d,\.]+)", reste)
+        md = re.match(r"\s*([A-Z][a-z]{2}) (\d{1,2}), (\d{2})", b["texte"])
+        try:
+            dt = datetime.strptime(f"{md.group(1)} {md.group(2)} 20{md.group(3)}", "%b %d %Y") if md else None
+        except Exception:
+            dt = None
         lignes.append({"i": b["i"], "sid": b["href"].split("/signals/")[-1] if b["href"] else "",
                        "direction": m.group(1), "entry": _num(m.group(2)),
-                       "ouvert": m.group(3) == "—", "actif": "XAUUSD" if "XAUUSD" in b["texte"] else "BTCUSD"})
+                       "ouvert": m.group(3) == "—", "actif": "XAUUSD" if "XAUUSD" in b["texte"] else "BTCUSD",
+                       "issue": mi.group(1) if mi else "", "r": mr.group(1) if mr else "",
+                       "pnl": mp.group(1) if mp else "", "date": dt})
     return lignes
 
 
@@ -1253,6 +1264,61 @@ async def journal_rouvrir(page: Page, item: dict) -> bool:
         return False
 
 
+async def fermer_via_journal(page: Page, etat: dict, expires: set) -> None:
+    """Libère les slots dont la ligne du journal Prysm est déjà clôturée (trade fermé sur MT5 puis noté dans le journal),
+    et prévient une seule fois quand Prysm a expiré le signal d'un trade encore ouvert."""
+    ouverts = [(c, sl) for c, sl in etat["slots"].items() if sl["etat"] == "OUVERT" and sl.get("entry")]
+    if not ouverts:
+        return
+    try:
+        lignes = await lire_lignes_journal(page)
+    except Exception as e:
+        log.warning(f"⚠️ Lecture du journal impossible : {e}")
+        return
+    for cle, slot in ouverts:
+        try:
+            debut = datetime.fromisoformat(slot["heure"]).date() - timedelta(days=1)
+        except Exception:
+            debut = None
+        cand = [l for l in lignes if debut is None or l.get("date") is None or l["date"].date() >= debut]
+        l = trouver_ligne(cand, cle, slot.get("signal_id"), slot["direction"], slot["entry"])
+        actif_txt = "XAUUSD" if cle.startswith("XAU") else "BTC/USD"
+        nom = nom_lisible_slot(cle, slot)
+        if l and not l["ouvert"]:
+            issue = l.get("issue") or "fermé"
+            emoji = "✅" if issue == "WIN" else ("❌" if issue == "LOSS" else "➖")
+            log.info(f"🏁 {cle} : clôturé dans le journal ({issue}) - fermeture automatique")
+            texte = (f"{emoji} {actif_txt} {slot['direction']} {slot['lot']:.2f} - {issue} (journal)\n{nom}\n"
+                     f"PE : {fmt_num(slot['entry'])}\nSL : {fmt_num(slot['sl'])}\nTP : {fmt_num(slot['tp'])}")
+            mid = None
+            try:
+                res = await tg_post("sendMessage", {
+                    "chat_id": TELEGRAM_CHAT, "text": texte,
+                    "reply_markup": {"inline_keyboard": [[{"text": "Annuler", "callback_data": f"annule_auto:{cle}"}]]},
+                })
+                mid = res["result"]["message_id"]
+            except Exception as e:
+                log.error(f"❌ Envoi notification fermeture (journal) : {e}")
+            etat.setdefault("fermetures_auto", {})[cle] = {
+                "slot": copy.deepcopy({k: v for k, v in slot.items() if k not in ("anciennes_alertes", "signaux_connus")}),
+                "message_id": mid, "entry": slot["entry"], "exit": None, "journal": False,
+                "sid": slot.get("signal_id"), "direction": slot["direction"],
+            }
+            liberer_slot(slot)
+            mettre_en_pause(etat, cle)
+        elif cle in expires and not slot.get("expire_notifie"):
+            slot["expire_notifie"] = True
+            log.info(f"⌛ {cle} : signal expiré chez Prysm, trade encore ouvert dans le journal - notification unique")
+            try:
+                await tg_post("sendMessage", {
+                    "chat_id": TELEGRAM_CHAT,
+                    "text": f"⌛ {actif_txt} {slot['direction']} {slot['lot']:.2f} - signal expiré chez Prysm\n{nom}\nSi ce trade est fermé, libère le slot.",
+                    "reply_markup": {"inline_keyboard": [[{"text": "🔓 Libérer le slot", "callback_data": f"ferme:{cle}"}]]},
+                })
+            except Exception as e:
+                log.warning(f"⚠️ Notification d'expiration impossible : {e}")
+
+
 async def verifier_fermetures(page: Page, etat: dict) -> None:
     """Libère les slots dont Prysm indique TP HIT / SL HIT, prévient sur Telegram et met le journal à jour."""
     # 0. réouvertures de journal demandées par un « Annuler »
@@ -1264,11 +1330,12 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
     ouverts = [(c, sl) for c, sl in etat["slots"].items() if sl["etat"] == "OUVERT" and sl.get("entry")]
     if not ouverts:
         return
+    expires: set = set()
     try:
         signaux = await lire_resultats_signaux(page)
     except Exception as e:
         log.warning(f"⚠️ Lecture des résultats Prysm impossible : {e}")
-        return
+        signaux = []
 
     log.info(f"🔎 Résultats Prysm lus : {len(signaux)} signal(s) sur /signals")
     for cle, slot in ouverts:
@@ -1278,6 +1345,8 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
             continue
         if sg["resultat"] not in ("TP HIT", "SL HIT"):
             log.info(f"   ⏳ {cle} : signal trouvé, résultat = {sg['resultat'] or 'en cours'}")
+            if sg["resultat"] == "EXPIRED":
+                expires.add(cle)
             continue
         issue = "TP" if sg["resultat"] == "TP HIT" else "SL"
         sortie, r_mult, pnl = calcul_resultat(cle, slot, issue)
@@ -1313,6 +1382,7 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
         liberer_slot(slot)
         mettre_en_pause(etat, cle)
 
+    await fermer_via_journal(page, etat, expires)
 
 
 async def main() -> None:
