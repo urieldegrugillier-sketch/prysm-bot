@@ -1392,6 +1392,28 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
     await fermer_via_journal(page, etat, expires)
 
 
+async def reouvrir_journal_seul(etat: dict) -> None:
+    """Mode clics : après un « Annuler », connexion rapide à Prysm pour rouvrir la ligne du journal."""
+    log.info(f"📒 {len(etat['journal_a_rouvrir'])} entrée(s) du journal à rouvrir - connexion à Prysm")
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
+        context = await browser.new_context(
+            viewport={"width": 1280, "height": 800}, timezone_id="Europe/Paris", locale="en-US",
+            user_agent=("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"),
+        )
+        page = await context.new_page()
+        try:
+            if not await se_connecter(page):
+                log.warning("⚠️ Connexion Prysm impossible - réouverture reportée au prochain run")
+                return
+            for item in list(etat["journal_a_rouvrir"]):
+                if await journal_rouvrir(page, item):
+                    etat["journal_a_rouvrir"].remove(item)
+                    log.info("📒 Entrée du journal rouverte (fermeture annulée)")
+        finally:
+            await browser.close()
+
+
 async def main() -> None:
     if DRY_RUN:
         log.info("🧪 MODE DRY_RUN — aucune demande de signal ni écriture d'état")
@@ -1404,6 +1426,8 @@ async def main() -> None:
 
     if MODE_CLICS:
         log.info("⚡ Mode clics : pas de demande de signal")
+        if etat.get("journal_a_rouvrir") and not DRY_RUN:
+            await reouvrir_journal_seul(etat)
         sauvegarder_etat(etat)
         return
 
