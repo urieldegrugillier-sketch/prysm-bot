@@ -2,16 +2,16 @@
   "telegram_offset": 933358615,
   "slots": {
     "XAU_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
-      "direction": "SELL",
-      "entry": 3648.5,
-      "tp": 3612.0,
-      "sl": 3686.0,
-      "lot": 0.07,
-      "heure": "2026-12-01T07:02:16.649940",
-      "message_id": 200,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7"
@@ -135,28 +135,30 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "scalping",
-        "signal_id": null,
+        "signal_id": "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
         "direction": "SELL",
-        "entry": 3657.9,
-        "tp": 3599.0,
-        "sl": 3718.0,
-        "lot": 0.05,
-        "heure": "2026-11-30T18:55:11.697850",
-        "message_id": null,
+        "entry": 3648.5,
+        "tp": 3612.0,
+        "sl": 3686.0,
+        "lot": 0.07,
+        "heure": "2026-12-01T07:02:16.649940",
+        "message_id": 200,
         "expire_notifie": true,
-        "derniere_alerte": null
+        "derniere_alerte": null,
+        "heure_ouverture": null
       },
-      "message_id": 194,
-      "entry": 3657.9,
-      "exit": 3599.0,
+      "message_id": 215,
+      "entry": 3648.5,
+      "exit": 3686.0,
       "journal": true,
-      "sid": null,
-      "prysm_id": "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
+      "sid": "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
+      "prysm_id": "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
       "direction": "SELL"
     }
   },
   "pauses": {
-    "BTC_A": "2026-12-01T07:31:49.767697"
+    "BTC_A": "2026-12-01T07:31:49.767697",
+    "XAU_A": "2026-12-01T15:16:56.653073"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
