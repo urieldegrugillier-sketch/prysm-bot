@@ -1,8 +1,8 @@
 {
-  "telegram_offset": 933358607,
+  "telegram_offset": 933358608,
   "slots": {
     "XAU_A": {
-      "etat": "ALERTÉ",
+      "etat": "OUVERT",
       "preset": "scalping",
       "signal_id": "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
       "direction": "SELL",
