@@ -130,6 +130,7 @@ SLOT_VIDE = {
     "sl":            None,
     "lot":           None,
     "heure":         None,
+    "heure_ouverture": None,
     "message_id":    None,
     "signaux_connus": [],       # IDs déjà envoyés — ne jamais ré-alerter
 }
@@ -184,6 +185,7 @@ AIDE_COMMANDES = (
     "/liberer SLOT - libérer un slot (ex : /liberer BTC_B)\n"
     "/liberer SLOT PRIX - libérer + noter la sortie dans le journal Prysm\n"
     "   ex : /liberer XAU_A 3599.5\n"
+    "/info SLOT - détails d'un trade (ex : /info BTC_A)\n"
     "/reprendre - annuler toutes les pauses\n"
     "/test - envoie 2 alertes d'exemple (BUY et SELL)\n"
     "/aide - cette liste\n"
@@ -442,9 +444,26 @@ async def traiter_updates_telegram(etat: dict) -> None:
                         except Exception as e:
                             log.warning(f"⚠️ Envoi du test impossible : {e}")
                     rep = "Deux alertes d'exemple envoyées (BUY et SELL). Les boutons ne font rien."
+                elif cmd == "/info" and len(parts) > 1:
+                    cle = parts[1].upper().replace("-", "_")
+                    sl = etat["slots"].get(cle)
+                    if not sl:
+                        rep = f"Slot inconnu : {cle}\nExemple : /info BTC_A"
+                    elif sl["etat"] == "LIBRE" or not sl.get("entry"):
+                        rep = f"{cle} : LIBRE (aucun trade)"
+                    else:
+                        d = _paris(sl.get("heure_ouverture") or sl.get("heure"))          # AAAA-MM-JJTHH:MM, heure de Paris
+                        quand = f"{d[8:10]}/{d[5:7]}/{d[0:4]} à {d[11:16]}"
+                        titre = "XAUUSD" if cle.startswith("XAU") else "BTC/USD"
+                        rep = (f"{titre} {pastille(sl['direction'])} {sl['direction']} {sl['lot']:.2f}\n"
+                               f"PE : {fmt_num(sl['entry'])}\nSL : {fmt_num(sl['sl'])}\nTP : {fmt_num(sl['tp'])}\n"
+                               f"Slot {cle.split('_')[-1]} · {PRESET_DISPLAY.get(sl.get('preset'), sl.get('preset'))}\n"
+                               f"{'Pris' if sl['etat'] == 'OUVERT' else 'Alerté'} le {quand} ({sl['etat']})")
+                elif cmd == "/info":
+                    rep = "Exemple : /info BTC_A"
                 elif cmd == "/etat":
                     rep = "\n".join(
-                        f"{k} : {v['etat']}" + (f" ({v.get('preset')} {v.get('direction')})" if v['etat'] != 'LIBRE' else "")
+                        f"{k} : {v['etat']}" + (f" ({v.get('direction')} {v['lot']:.2f})" if v['etat'] != 'LIBRE' and v.get('lot') else "")
                         for k, v in etat["slots"].items())
                     pz = [k for k in (etat.get("pauses") or {}) if en_pause(etat, k)]
                     if pz:
@@ -494,11 +513,13 @@ async def traiter_updates_telegram(etat: dict) -> None:
             anciennes = slot.setdefault("anciennes_alertes", {})
             if slot["etat"] == "ALERTÉ" and slot.get("message_id") == msg_id:
                 slot["etat"] = "OUVERT"
+                slot["heure_ouverture"] = datetime.utcnow().isoformat()
                 log.info(f"✅ Slot {cle} → OUVERT")
                 await _maj_bouton_ferme(chat_id, msg_id, cle)
             elif slot["etat"] == "LIBRE" and str(msg_id) in anciennes:
                 slot.update(anciennes.pop(str(msg_id)))
                 slot["etat"] = "OUVERT"
+                slot["heure_ouverture"] = datetime.utcnow().isoformat()
                 log.info(f"⏰ OUI tardif accepté pour {cle} → OUVERT")
                 await _maj_bouton_ferme(chat_id, msg_id, cle)
             else:
