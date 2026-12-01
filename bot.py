@@ -1286,6 +1286,12 @@ async def journal_cloturer(page: Page, cle: str, slot: dict, sortie: float) -> s
     try:
         lignes = await lire_lignes_journal(page)
         l = trouver_ligne(lignes, cle, slot.get("signal_id"), slot["direction"], slot["entry"])
+        if not l:
+            # PE du signal ≠ prix réellement rempli : on prend la ligne OUVERTE la plus proche (tolérance 0,3 %)
+            actif = "XAUUSD" if cle.startswith("XAU") else "BTCUSD"
+            proches = [x for x in lignes if x["ouvert"] and x["actif"] == actif and x["direction"] == slot["direction"]
+                       and abs(x["entry"] - slot["entry"]) <= slot["entry"] * 0.003]
+            l = min(proches, key=lambda x: abs(x["entry"] - slot["entry"])) if proches else None
         if l and not l["ouvert"]:
             return "deja"            # Prysm a déjà clôturé l'entrée
         if l and l["ouvert"]:
