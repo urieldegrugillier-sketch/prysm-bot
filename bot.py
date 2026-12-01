@@ -182,6 +182,8 @@ AIDE_COMMANDES = (
     "/ouvrir SLOT preset SENS lot PE SL TP - déclarer un trade ouvert\n"
     "   ex : /ouvrir XAU_A scalping SELL 0.04 3632.91 3702 3565\n"
     "/liberer SLOT - libérer un slot (ex : /liberer BTC_B)\n"
+    "/liberer SLOT PRIX - libérer + noter la sortie dans le journal Prysm\n"
+    "   ex : /liberer XAU_A 3599.5\n"
     "/reprendre - annuler toutes les pauses\n"
     "/test - envoie 2 alertes d'exemple (BUY et SELL)\n"
     "/aide - cette liste\n"
@@ -349,11 +351,32 @@ async def traiter_updates_telegram(etat: dict) -> None:
                 if cmd == "/liberer" and len(parts) > 1:
                     cle = parts[1].upper().replace("-", "_")
                     sl = etat["slots"].get(cle)
-                    if sl:
+                    prix = None
+                    if len(parts) > 2:
+                        try:
+                            prix = float(parts[2].replace(",", "."))
+                        except ValueError:
+                            prix = None
+                    if sl and len(parts) > 2 and prix is None:
+                        rep = f"Prix invalide : {parts[2]}\nExemple : /liberer {cle} 3599.5"
+                    elif sl:
+                        extra = ""
+                        if prix is not None and sl["etat"] == "OUVERT" and sl.get("entry"):
+                            sens = 1 if sl["direction"] == "BUY" else -1
+                            pts = (prix - sl["entry"]) * sens
+                            risque = abs(sl["entry"] - sl["sl"]) or 1e-9
+                            taille = 100 if cle.startswith("XAU") else 1
+                            snap = {k: sl.get(k) for k in ("direction", "entry", "sl", "tp", "lot", "heure", "signal_id", "preset")}
+                            etat.setdefault("journal_a_cloturer", []).append(
+                                {"cle": cle, "slot": snap, "sortie": prix, "essais": 0})
+                            extra = (f"\nSortie {fmt_num(prix)} : {pts / risque:+.2f}R (≈{pts * sl['lot'] * taille:+.0f}$)"
+                                     f"\nJournal Prysm mis à jour au prochain passage.")
+                        elif prix is not None:
+                            extra = "\n(aucun trade ouvert sur ce slot : journal non modifié)"
                         liberer_slot(sl)
                         sl["derniere_alerte"] = None
                         (etat.get("pauses") or {}).pop(cle, None)
-                        rep = f"Slot {cle} libéré de force."
+                        rep = f"Slot {cle} libéré de force.{extra}"
                     else:
                         rep = f"Slot inconnu : {cle}"
                 elif cmd == "/ouvrir" and len(parts) >= 8:
@@ -1317,20 +1340,40 @@ async def fermer_via_journal(page: Page, etat: dict, expires: set) -> None:
             try:
                 await tg_post("sendMessage", {
                     "chat_id": TELEGRAM_CHAT,
-                    "text": f"⌛ {actif_txt} {slot['direction']} {slot['lot']:.2f} - signal expiré chez Prysm\n{nom}\nSi ce trade est fermé, libère le slot.",
+                    "text": f"⌛ {actif_txt} {slot['direction']} {slot['lot']:.2f} - signal expiré chez Prysm\n{nom}\nSi ce trade est fermé, libère le slot (ou /liberer {cle} PRIX pour noter la sortie dans le journal).",
                     "reply_markup": {"inline_keyboard": [[{"text": "🔓 Libérer le slot", "callback_data": f"ferme:{cle}"}]]},
                 })
             except Exception as e:
                 log.warning(f"⚠️ Notification d'expiration impossible : {e}")
 
 
-async def verifier_fermetures(page: Page, etat: dict) -> None:
-    """Libère les slots dont Prysm indique TP HIT / SL HIT, prévient sur Telegram et met le journal à jour."""
-    # 0. réouvertures de journal demandées par un « Annuler »
+async def journal_en_attente(page: Page, etat: dict) -> None:
+    """Réouvertures (après Annuler) et clôtures demandées par « /liberer SLOT PRIX »."""
     for item in list(etat.get("journal_a_rouvrir") or []):
         if await journal_rouvrir(page, item):
             etat["journal_a_rouvrir"].remove(item)
             log.info("📒 Entrée du journal rouverte (fermeture annulée)")
+    for item in list(etat.get("journal_a_cloturer") or []):
+        statut = await journal_cloturer(page, item["cle"], item["slot"], item["sortie"])
+        item["essais"] = item.get("essais", 0) + 1
+        if statut == "echec" and item["essais"] < 4:
+            log.warning(f"   ⚠️ Journal : clôture de {item['cle']} échouée (essai {item['essais']}/4)")
+            continue
+        etat["journal_a_cloturer"].remove(item)
+        txt = {"maj": "journal mis à jour", "ajoute": "ligne ajoutée au journal",
+               "deja": "ligne déjà clôturée, rien changé"}.get(statut, "journal NON mis à jour (à faire à la main)")
+        log.info(f"📒 {item['cle']} : {txt}")
+        try:
+            await tg_post("sendMessage", {"chat_id": TELEGRAM_CHAT,
+                                          "text": f"📒 {item['cle']} sortie {fmt_num(item['sortie'])} : {txt}."})
+        except Exception:
+            pass
+
+
+async def verifier_fermetures(page: Page, etat: dict) -> None:
+    """Libère les slots dont Prysm indique TP HIT / SL HIT, prévient sur Telegram et met le journal à jour."""
+    # 0. journal : réouvertures (« Annuler ») et clôtures (« /liberer SLOT PRIX »)
+    await journal_en_attente(page, etat)
 
     ouverts = [(c, sl) for c, sl in etat["slots"].items() if sl["etat"] == "OUVERT" and sl.get("entry")]
     if not ouverts:
@@ -1395,7 +1438,7 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
 
 async def reouvrir_journal_seul(etat: dict) -> None:
     """Mode clics : après un « Annuler », connexion rapide à Prysm pour rouvrir la ligne du journal."""
-    log.info(f"📒 {len(etat['journal_a_rouvrir'])} entrée(s) du journal à rouvrir - connexion à Prysm")
+    log.info("📒 Mise à jour du journal en attente - connexion à Prysm")
     async with async_playwright() as pw:
         args = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
         try:
@@ -1414,10 +1457,7 @@ async def reouvrir_journal_seul(etat: dict) -> None:
             if not await se_connecter(page):
                 log.warning("⚠️ Connexion Prysm impossible - réouverture reportée au prochain run")
                 return
-            for item in list(etat["journal_a_rouvrir"]):
-                if await journal_rouvrir(page, item):
-                    etat["journal_a_rouvrir"].remove(item)
-                    log.info("📒 Entrée du journal rouverte (fermeture annulée)")
+            await journal_en_attente(page, etat)
         finally:
             await browser.close()
 
@@ -1434,7 +1474,7 @@ async def main() -> None:
 
     if MODE_CLICS:
         log.info("⚡ Mode clics : pas de demande de signal")
-        if etat.get("journal_a_rouvrir") and not DRY_RUN:
+        if (etat.get("journal_a_rouvrir") or etat.get("journal_a_cloturer")) and not DRY_RUN:
             try:
                 await reouvrir_journal_seul(etat)
             except Exception as e:
@@ -1485,7 +1525,7 @@ async def main() -> None:
                 continue
             slots_a_traiter.append((actif, lettre, prefs, cle))
 
-    a_verifier = any(sl["etat"] == "OUVERT" for sl in etat["slots"].values()) or bool(etat.get("journal_a_rouvrir"))
+    a_verifier = any(sl["etat"] == "OUVERT" for sl in etat["slots"].values()) or bool(etat.get("journal_a_rouvrir")) or bool(etat.get("journal_a_cloturer"))
     if not slots_a_traiter and not a_verifier:
         log.info("✅ Aucun slot libre à traiter — fin de passe")
         sauvegarder_etat(etat)
