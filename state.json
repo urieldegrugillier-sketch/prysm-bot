@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358609,
+  "telegram_offset": 933358610,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -18,7 +18,8 @@
       ],
       "expire_notifie": true,
       "anciennes_alertes": {},
-      "derniere_alerte": null
+      "derniere_alerte": null,
+      "heure_ouverture": null
     },
     "XAU_B": {
       "etat": "OUVERT",
@@ -33,7 +34,8 @@
       "message_id": null,
       "signaux_connus": [],
       "anciennes_alertes": {},
-      "derniere_alerte": null
+      "derniere_alerte": null,
+      "heure_ouverture": null
     },
     "XAU_C": {
       "etat": "OUVERT",
@@ -46,7 +48,8 @@
       "lot": 0.01,
       "heure": "2026-11-28T08:12:18.112411",
       "message_id": null,
-      "signaux_connus": []
+      "signaux_connus": [],
+      "heure_ouverture": null
     },
     "BTC_A": {
       "etat": "LIBRE",
@@ -68,7 +71,8 @@
         "72619b34-5f8f-4c89-b84e-af89a225e905"
       ],
       "anciennes_alertes": {},
-      "derniere_alerte": null
+      "derniere_alerte": null,
+      "heure_ouverture": null
     },
     "BTC_B": {
       "etat": "OUVERT",
@@ -84,7 +88,8 @@
       "signaux_connus": [
         "3612eb57-ae92-4178-bd59-6e82e6a796eb"
       ],
-      "anciennes_alertes": {}
+      "anciennes_alertes": {},
+      "heure_ouverture": null
     },
     "BTC_C": {
       "etat": "OUVERT",
@@ -97,7 +102,8 @@
       "lot": 0.04,
       "heure": "2026-11-28T08:12:18.928139",
       "message_id": null,
-      "signaux_connus": []
+      "signaux_connus": [],
+      "heure_ouverture": null
     }
   },
   "fermetures_auto": {
