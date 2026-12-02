@@ -131,6 +131,7 @@ SLOT_VIDE = {
     "lot":           None,
     "heure":         None,
     "heure_ouverture": None,
+    "pe_signal":     None,      # PE d'origine du signal quand tu corriges le PE réellement rempli (/pe)
     "message_id":    None,
     "signaux_connus": [],       # IDs déjà envoyés — ne jamais ré-alerter
 }
@@ -186,6 +187,8 @@ AIDE_COMMANDES = (
     "/liberer SLOT PRIX - libérer + noter la sortie dans le journal Prysm\n"
     "   ex : /liberer XAU_A 3599.5\n"
     "/info SLOT - détails d'un trade (ex : /info BTC_A)\n"
+    "/pe SLOT PRIX - corriger le PE réellement rempli après un OUI\n"
+    "   ex : /pe XAU_A 3636.05\n"
     "/reprendre - annuler toutes les pauses\n"
     "/test - envoie 2 alertes d'exemple (BUY et SELL)\n"
     "/aide - cette liste\n"
@@ -444,6 +447,38 @@ async def traiter_updates_telegram(etat: dict) -> None:
                         except Exception as e:
                             log.warning(f"⚠️ Envoi du test impossible : {e}")
                     rep = "Deux alertes d'exemple envoyées (BUY et SELL). Les boutons ne font rien."
+                elif cmd == "/pe" and len(parts) > 2:
+                    cle = parts[1].upper().replace("-", "_")
+                    sl = etat["slots"].get(cle)
+                    try:
+                        pe_new = float(parts[2].replace(",", "."))
+                    except ValueError:
+                        pe_new = None
+                    if not sl:
+                        rep = f"Slot inconnu : {cle}\nExemple : /pe XAU_A 3636.05"
+                    elif pe_new is None or pe_new <= 0:
+                        rep = f"Prix invalide : {parts[2]}\nExemple : /pe {cle} 3636.05"
+                    elif sl["etat"] not in ("OUVERT", "ALERTÉ") or not sl.get("entry"):
+                        rep = f"{cle} : aucun trade ouvert (utilise /ouvrir d'abord)."
+                    else:
+                        ancien = sl["entry"]
+                        if not sl.get("pe_signal"):
+                            sl["pe_signal"] = ancien
+                        sl["entry"] = pe_new
+                        actif_k = "XAU/USD" if cle.startswith("XAU") else "BTC/USD"
+                        dist_sl = abs(pe_new - sl["sl"])
+                        dist_tp = abs(pe_new - sl["tp"])
+                        rep = f"{cle} : PE {fmt_num(ancien)} → {fmt_num(pe_new)}\nSL : {fmt_num(sl['sl'])}\nTP : {fmt_num(sl['tp'])}"
+                        if dist_sl > 0:
+                            try:
+                                eurusd = await obtenir_eurusd()
+                                r_eur = sl["lot"] * dist_sl * CONTRAT[actif_k] / eurusd
+                                rep += f"\nRisque réel : {r_eur:.0f} € ({r_eur / BALANCE * 100:.2f} %) - R:R {dist_tp / dist_sl:.2f}"
+                            except Exception as e:
+                                log.warning(f"⚠️ Calcul du risque (/pe) impossible : {e}")
+                                rep += f"\nR:R {dist_tp / dist_sl:.2f}"
+                elif cmd == "/pe":
+                    rep = "Exemple : /pe XAU_A 3636.05"
                 elif cmd == "/info" and len(parts) > 1:
                     cle = parts[1].upper().replace("-", "_")
                     sl = etat["slots"].get(cle)
@@ -1174,7 +1209,7 @@ def trouver_signal(cle: str, slot: dict, signaux: list[dict]) -> dict | None:
         if sg["actif"] != actif or sg["direction"] != slot.get("direction"):
             continue
         tol = max(5.0, sg["entry"] * 0.0003)
-        if (abs(sg["entry"] - slot["entry"]) <= tol and abs(sg["tp"] - slot["tp"]) <= tol * 3
+        if (abs(sg["entry"] - (slot.get("pe_signal") or slot["entry"])) <= tol and abs(sg["tp"] - slot["tp"]) <= tol * 3
                 and abs(sg["sl"] - slot["sl"]) <= tol * 3):
             return sg
     return None
@@ -1337,6 +1372,8 @@ async def fermer_via_journal(page: Page, etat: dict, expires: set) -> None:
             debut = None
         cand = [l for l in lignes if debut is None or l.get("date") is None or l["date"].date() >= debut]
         l = trouver_ligne(cand, cle, slot.get("signal_id"), slot["direction"], slot["entry"])
+        if not l and slot.get("pe_signal"):
+            l = trouver_ligne(cand, cle, slot.get("signal_id"), slot["direction"], slot["pe_signal"])
         actif_txt = "XAUUSD" if cle.startswith("XAU") else "BTC/USD"
         nom = nom_lisible_slot(cle, slot)
         if l and not l["ouvert"]:
