@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358627,
+  "telegram_offset": 933358628,
   "slots": {
     "XAU_A": {
       "etat": "LIBRE",
@@ -53,16 +53,16 @@
       "heure_ouverture": null
     },
     "BTC_A": {
-      "etat": "OUVERT",
+      "etat": "ALERTÉ",
       "preset": "scalping",
-      "signal_id": "66c04ef4-5a21-4f91-8922-1befbfd28809",
+      "signal_id": "d3f763eb-cc0e-4017-8da8-b49f94454283",
       "direction": "SELL",
-      "entry": 59361.72,
-      "tp": 58555.0,
-      "sl": 60175.0,
-      "lot": 0.33,
-      "heure": "2026-12-02T15:02:28.042846",
-      "message_id": 234,
+      "entry": 59357.43,
+      "tp": 58525.0,
+      "sl": 60195.0,
+      "lot": 0.32,
+      "heure": "2026-12-02T18:32:03.814945",
+      "message_id": 240,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -70,11 +70,12 @@
         "8258eca7-2a2f-47ec-98dd-b4ec1480f089",
         "66712b09-00a5-450d-8637-1b7836b18007",
         "72619b34-5f8f-4c89-b84e-af89a225e905",
-        "66c04ef4-5a21-4f91-8922-1befbfd28809"
+        "66c04ef4-5a21-4f91-8922-1befbfd28809",
+        "d3f763eb-cc0e-4017-8da8-b49f94454283"
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-02T15:03:52.738446"
+      "heure_ouverture": null
     },
     "BTC_B": {
       "etat": "OUVERT",
@@ -134,9 +135,7 @@
       "direction": "SELL"
     }
   },
-  "pauses": {
-    "BTC_A": "2026-12-01T07:31:49.767697"
-  },
+  "pauses": {},
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
