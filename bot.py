@@ -1034,8 +1034,12 @@ async def demander_signal_preset(
                 return None
 
         # Direction
+        # Le texte contient aussi les « Recent signals » (souvent des SELL) : on lit d'abord « Direction BUY/SELL »
         direction: str | None = None
-        if re.search(r"\bSELL\b", texte):
+        m_dir = re.search(r"Direction[\s\n:]*(BUY|SELL)\b", texte)
+        if m_dir:
+            direction = m_dir.group(1)
+        elif re.search(r"\bSELL\b", texte):
             direction = "SELL"
         elif re.search(r"\bBUY\b", texte):
             direction = "BUY"
@@ -1053,6 +1057,13 @@ async def demander_signal_preset(
         entry = extraire_prix("Entry")
         tp    = extraire_prix(r"TP") or extraire_prix("Take Profit")
         sl    = extraire_prix(r"SL") or extraire_prix("Stop Loss")
+
+        # Contrôle par la géométrie des niveaux : BUY = SL < PE < TP ; SELL = TP < PE < SL (fait foi)
+        if entry is not None and tp is not None and sl is not None:
+            geo = "BUY" if sl < entry < tp else ("SELL" if tp < entry < sl else None)
+            if geo and direction != geo:
+                log.warning(f"   ⚠️ Direction lue « {direction} » corrigée en « {geo} » d'après PE/SL/TP ({entry}/{sl}/{tp})")
+                direction = geo
 
         if direction is None or entry is None or tp is None or sl is None:
             log.warning("   ⚠️ Parsing signal incomplet")
