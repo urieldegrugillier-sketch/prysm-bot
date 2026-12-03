@@ -1,16 +1,16 @@
 {
-  "telegram_offset": 933358640,
+  "telegram_offset": 933358641,
   "slots": {
     "XAU_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
+      "etat": "LIBRE",
+      "preset": null,
       "signal_id": null,
-      "direction": "BUY",
-      "entry": 3652.8,
-      "tp": 3691.0,
-      "sl": 3616.0,
-      "lot": 0.07,
-      "heure": "2026-12-03T09:14:23.265774",
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
       "message_id": null,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
