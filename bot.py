@@ -14,6 +14,7 @@ import math
 import os
 import re
 import subprocess
+import unicodedata
 import sys
 from datetime import datetime, timedelta
 
@@ -188,6 +189,7 @@ AIDE_COMMANDES = (
     "   ex : /liberer XAU_A 3599.5\n"
     "/info SLOT - détails d'un trade (ex : /info BTC_A)\n"
     "/pe SLOT PRIX - corriger le PE réellement rempli après un OUI\n"
+    "   (refusé si hors SL-TP ou à plus de 1 % du signal ; ajoute « force » pour imposer)\n"
     "   ex : /pe XAU_A 3636.05\n"
     "/reprendre - annuler toutes les pauses\n"
     "/test - envoie 2 alertes d'exemple (BUY et SELL)\n"
@@ -352,7 +354,8 @@ async def traiter_updates_telegram(etat: dict) -> None:
             txt = (m.get("text") or "").strip()
             if str(m.get("chat", {}).get("id")) == str(TELEGRAM_CHAT) and txt.startswith("/"):
                 parts = txt.split()
-                cmd = parts[0].lower().split("@")[0]
+                # sans accents : /libérer = /liberer
+                cmd = "".join(c for c in unicodedata.normalize("NFD", parts[0].lower().split("@")[0]) if unicodedata.category(c) != "Mn")
                 if cmd == "/liberer" and len(parts) > 1:
                     cle = parts[1].upper().replace("-", "_")
                     sl = etat["slots"].get(cle)
@@ -460,6 +463,17 @@ async def traiter_updates_telegram(etat: dict) -> None:
                         rep = f"Prix invalide : {parts[2]}\nExemple : /pe {cle} 3636.05"
                     elif sl["etat"] not in ("OUVERT", "ALERTÉ") or not sl.get("entry"):
                         rep = f"{cle} : aucun trade ouvert (utilise /ouvrir d'abord)."
+                    elif not (len(parts) > 3 and parts[3].lower() == "force") and not (
+                            (sl["sl"] < pe_new < sl["tp"]) if sl["direction"] == "BUY" else (sl["tp"] < pe_new < sl["sl"])):
+                        # PE hors de l'intervalle SL-TP = quasi sûrement une faute de frappe
+                        rep = (f"PE {fmt_num(pe_new)} refusé : incohérent avec le {sl['direction']} de {cle} "
+                               f"(SL {fmt_num(sl['sl'])}, TP {fmt_num(sl['tp'])}).\n"
+                               f"Vérifie le prix, ou ajoute « force » à la fin pour l'imposer.")
+                    elif not (len(parts) > 3 and parts[3].lower() == "force") and abs(
+                            pe_new - (sl.get("pe_signal") or sl["entry"])) > (sl.get("pe_signal") or sl["entry"]) * 0.01:
+                        ref = sl.get("pe_signal") or sl["entry"]
+                        rep = (f"PE {fmt_num(pe_new)} refusé : trop loin du PE du signal ({fmt_num(ref)}, plus de 1 %).\n"
+                               f"Vérifie le prix, ou ajoute « force » à la fin pour l'imposer.")
                     else:
                         ancien = sl["entry"]
                         if not sl.get("pe_signal"):
