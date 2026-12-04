@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358677,
+  "telegram_offset": 933358678,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -28,38 +28,39 @@
       "pe_signal": 3705.48
     },
     "XAU_B": {
-      "etat": "OUVERT",
+      "etat": "ALERTÉ",
       "preset": "intraday",
-      "signal_id": null,
+      "signal_id": "09844c66-f8fa-421b-9056-68a4a797be8e",
       "direction": "SELL",
-      "entry": 3636.71,
-      "tp": 3530.44,
-      "sl": 3730.56,
+      "entry": 3728.59,
+      "tp": 3604.0,
+      "sl": 3829.0,
       "lot": 0.03,
-      "heure": "2026-12-04T13:59:35.982490",
-      "message_id": null,
+      "heure": "2026-12-04T14:32:11.666866",
+      "message_id": 346,
       "signaux_connus": [
         "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
-        "42d73a90-d849-44da-83e3-b8b3da70402f"
+        "42d73a90-d849-44da-83e3-b8b3da70402f",
+        "09844c66-f8fa-421b-9056-68a4a797be8e"
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-04T13:59:35.982538",
+      "heure_ouverture": null,
       "pe_signal": null
     },
     "XAU_C": {
-      "etat": "OUVERT",
-      "preset": "swing",
+      "etat": "LIBRE",
+      "preset": null,
       "signal_id": null,
-      "direction": "SELL",
-      "entry": 3636.05,
-      "tp": 3075.0,
-      "sl": 3848.0,
-      "lot": 0.01,
-      "heure": "2026-12-04T13:59:37.109203",
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
       "message_id": null,
       "signaux_connus": [],
-      "heure_ouverture": "2026-12-04T13:59:37.109220",
+      "heure_ouverture": null,
       "pe_signal": null,
       "anciennes_alertes": {},
       "derniere_alerte": null
@@ -162,21 +163,21 @@
         "preset": "swing",
         "signal_id": null,
         "direction": "SELL",
-        "entry": 3626.82,
+        "entry": 3636.05,
         "tp": 3075.0,
         "sl": 3848.0,
         "lot": 0.01,
-        "heure": "2026-11-28T08:12:18.112411",
+        "heure": "2026-12-04T13:59:37.109203",
         "message_id": null,
-        "heure_ouverture": null,
-        "pe_signal": null
+        "heure_ouverture": "2026-12-04T13:59:37.109220",
+        "pe_signal": null,
+        "derniere_alerte": null
       },
-      "message_id": 319,
-      "entry": 3626.82,
-      "exit": 3848.0,
+      "message_id": 345,
+      "entry": 3636.05,
+      "exit": null,
       "journal": true,
-      "sid": null,
-      "prysm_id": "871e3bd8-cd65-4477-9d8d-815326c54942",
+      "sid": "42d73a90-d849-44da-83e3-b8b3da70402f",
       "direction": "SELL"
     },
     "XAU_B": {
@@ -204,8 +205,7 @@
     }
   },
   "pauses": {
-    "XAU_C": "2026-12-04T16:46:35.050061",
-    "XAU_B": "2026-12-04T15:16:39.388719"
+    "XAU_C": "2026-12-04T17:31:40.795775"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
