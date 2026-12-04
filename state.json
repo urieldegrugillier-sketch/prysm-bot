@@ -27,18 +27,19 @@
       "pe_signal": null
     },
     "XAU_B": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "intraday",
+      "signal_id": "42d73a90-d849-44da-83e3-b8b3da70402f",
+      "direction": "SELL",
+      "entry": 3641.62,
+      "tp": 3531.0,
+      "sl": 3731.0,
+      "lot": 0.03,
+      "heure": "2026-12-04T07:02:09.076028",
+      "message_id": 310,
       "signaux_connus": [
-        "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03"
+        "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
+        "42d73a90-d849-44da-83e3-b8b3da70402f"
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
@@ -61,16 +62,16 @@
       "pe_signal": null
     },
     "BTC_A": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "scalping",
+      "signal_id": "20115167-2572-4a90-b0fb-02bede47967d",
+      "direction": "SELL",
+      "entry": 51110.75,
+      "tp": 48930.0,
+      "sl": 53300.0,
+      "lot": 0.12,
+      "heure": "2026-12-04T07:02:26.662391",
+      "message_id": 311,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -81,7 +82,8 @@
         "66c04ef4-5a21-4f91-8922-1befbfd28809",
         "d3f763eb-cc0e-4017-8da8-b49f94454283",
         "8baf26a1-843c-4e60-9409-b6f8c7feaec0",
-        "92dfe0ac-6b15-4b91-b42b-a97ecbddec66"
+        "92dfe0ac-6b15-4b91-b42b-a97ecbddec66",
+        "20115167-2572-4a90-b0fb-02bede47967d"
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
