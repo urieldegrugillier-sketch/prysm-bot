@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358681,
+  "telegram_offset": 933358683,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -32,7 +32,7 @@
       "preset": "intraday",
       "signal_id": "09844c66-f8fa-421b-9056-68a4a797be8e",
       "direction": "SELL",
-      "entry": 3728.59,
+      "entry": 3726.05,
       "tp": 3604.0,
       "sl": 3829.0,
       "lot": 0.03,
@@ -46,21 +46,21 @@
       "anciennes_alertes": {},
       "derniere_alerte": null,
       "heure_ouverture": "2026-12-04T14:34:38.129907",
-      "pe_signal": null
+      "pe_signal": 3728.59
     },
     "XAU_C": {
-      "etat": "LIBRE",
-      "preset": null,
+      "etat": "OUVERT",
+      "preset": "swing",
       "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
+      "direction": "SELL",
+      "entry": 3636.05,
+      "tp": 3075.0,
+      "sl": 3848.0,
+      "lot": 0.01,
+      "heure": "2026-12-04T14:38:56.537178",
       "message_id": null,
       "signaux_connus": [],
-      "heure_ouverture": null,
+      "heure_ouverture": "2026-12-04T14:38:56.537227",
       "pe_signal": null,
       "anciennes_alertes": {},
       "derniere_alerte": null
@@ -204,9 +204,7 @@
       "direction": "SELL"
     }
   },
-  "pauses": {
-    "XAU_C": "2026-12-04T17:31:40.795775"
-  },
+  "pauses": {},
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
@@ -221,7 +219,7 @@
       "sid": "09844c66-f8fa-421b-9056-68a4a797be8e",
       "slot": {
         "direction": "SELL",
-        "entry": 3728.59,
+        "entry": 3726.05,
         "sl": 3829.0,
         "tp": 3604.0,
         "lot": 0.03,
@@ -229,7 +227,7 @@
         "preset": "intraday",
         "signal_id": "09844c66-f8fa-421b-9056-68a4a797be8e"
       },
-      "essais": 2
+      "essais": 3
     }
   ],
   "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade : /trade XAU_A\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI : /entree XAU_A 3636.05\"], [\"sortie\", \"J'ai fermé sur MT5 : /sortie XAU_A 3599.5\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
