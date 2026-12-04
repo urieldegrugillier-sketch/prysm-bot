@@ -1269,38 +1269,48 @@ def calcul_resultat(cle: str, slot: dict, issue: str) -> tuple[float, float, flo
 SEL_EDIT = 'button[aria-label="Edit trade"], button[title="Edit trade"]'
 
 
-async def lire_lignes_journal(page: Page) -> list[dict]:
-    """Lignes du journal (page 1) : index du crayon, lien signal, entrée, sortie, ouvert ?"""
+async def lire_lignes_journal(page: Page, max_pages: int = 6) -> list[dict]:
+    """Lignes du journal sur toutes les pages : page (p), index du crayon (i), lien signal, entrée, sortie, ouvert ?"""
     await page.goto(SITE_URL + "journal", wait_until="domcontentloaded", timeout=20_000)
     await page.wait_for_timeout(2500)
-    brut = await page.evaluate("""(sel) => [...document.querySelectorAll(sel)].map((b, i) => {
-        let el = b;
-        for (let k = 0; k < 8 && el.parentElement; k++) {
-            el = el.parentElement;
-            if (el.querySelectorAll(sel).length === 1 && /XAUUSD|BTCUSD/.test(el.innerText)) break;
-        }
-        const a = el.querySelector('a[href^="/signals/"]');
-        return {i, texte: el.innerText.replace(/\\s+/g, ' '), href: a ? a.getAttribute('href') : ''};
-    })""", SEL_EDIT)
-    lignes = []
-    for b in brut:
-        m = re.search(r"(BUY|SELL)\s+([\d,\.]+)\s*→\s*([\d,\.]+|—)(.*)$", b["texte"])
-        if not m:
-            continue
-        reste = m.group(4) or ""
-        mi = re.search(r"\b(WIN|LOSS|BE|BREAKEVEN|OPEN)\b", reste)
-        mr = re.search(r"(-?\d+(?:\.\d+)?)R\b", reste)
-        mp = re.search(r"([+\-]\$[\d,\.]+)", reste)
-        md = re.match(r"\s*([A-Z][a-z]{2}) (\d{1,2}), (\d{2})", b["texte"])
-        try:
-            dt = datetime.strptime(f"{md.group(1)} {md.group(2)} 20{md.group(3)}", "%b %d %Y") if md else None
-        except Exception:
-            dt = None
-        lignes.append({"i": b["i"], "sid": b["href"].split("/signals/")[-1] if b["href"] else "",
-                       "direction": m.group(1), "entry": _num(m.group(2)),
-                       "ouvert": m.group(3) == "—", "actif": "XAUUSD" if "XAUUSD" in b["texte"] else "BTCUSD",
-                       "issue": mi.group(1) if mi else "", "r": mr.group(1) if mr else "",
-                       "pnl": mp.group(1) if mp else "", "date": dt})
+    lignes, vus = [], set()
+    for p in range(max_pages):
+        brut = await page.evaluate("""(sel) => [...document.querySelectorAll(sel)].map((b, i) => {
+            let el = b;
+            for (let k = 0; k < 8 && el.parentElement; k++) {
+                el = el.parentElement;
+                if (el.querySelectorAll(sel).length === 1 && /XAUUSD|BTCUSD/.test(el.innerText)) break;
+            }
+            const a = el.querySelector('a[href^="/signals/"]');
+            return {i, texte: el.innerText.replace(/\\s+/g, ' '), href: a ? a.getAttribute('href') : ''};
+        })""", SEL_EDIT)
+        signature = "|".join(b["texte"] for b in brut)
+        if not brut or signature in vus:
+            break
+        vus.add(signature)
+        for b in brut:
+            m = re.search(r"(BUY|SELL)\s+([\d,\.]+)\s*→\s*([\d,\.]+|—)(.*)$", b["texte"])
+            if not m:
+                continue
+            reste = m.group(4) or ""
+            mi = re.search(r"\b(WIN|LOSS|BE|BREAKEVEN|OPEN)\b", reste)
+            mr = re.search(r"(-?\d+(?:\.\d+)?)R\b", reste)
+            mp = re.search(r"([+\-]\$[\d,\.]+)", reste)
+            md = re.match(r"\s*([A-Z][a-z]{2}) (\d{1,2}), (\d{2})", b["texte"])
+            try:
+                dt = datetime.strptime(f"{md.group(1)} {md.group(2)} 20{md.group(3)}", "%b %d %Y") if md else None
+            except Exception:
+                dt = None
+            lignes.append({"p": p, "i": b["i"], "sid": b["href"].split("/signals/")[-1] if b["href"] else "",
+                           "direction": m.group(1), "entry": _num(m.group(2)),
+                           "ouvert": m.group(3) == "—", "actif": "XAUUSD" if "XAUUSD" in b["texte"] else "BTCUSD",
+                           "issue": mi.group(1) if mi else "", "r": mr.group(1) if mr else "",
+                           "pnl": mp.group(1) if mp else "", "date": dt})
+        suivant = page.get_by_role("button", name="Next page")
+        if await suivant.count() == 0 or not await suivant.first.is_enabled():
+            break
+        await suivant.first.click(timeout=5_000)
+        await page.wait_for_timeout(1200)
     return lignes
 
 
@@ -1314,8 +1324,13 @@ def trouver_ligne(lignes: list[dict], cle: str, sid: str | None, direction: str,
     return min(proches, key=lambda l: abs(l["entry"] - entry)) if proches else None
 
 
-async def _editer_ligne(page: Page, index: int, champs: dict[str, str]) -> bool:
-    """Ouvre le crayon de la ligne, remplit/vide les champs (libellé -> valeur) et enregistre."""
+async def _editer_ligne(page: Page, index: int, champs: dict[str, str], p: int = 0) -> bool:
+    """Va à la page p du journal, ouvre le crayon de la ligne, remplit/vide les champs (libellé -> valeur) et enregistre."""
+    await page.goto(SITE_URL + "journal", wait_until="domcontentloaded", timeout=20_000)
+    await page.wait_for_timeout(2500)
+    for _ in range(p):
+        await page.get_by_role("button", name="Next page").first.click(timeout=5_000)
+        await page.wait_for_timeout(1200)
     await page.locator(SEL_EDIT).nth(index).click(timeout=8_000)
     await page.wait_for_timeout(900)
     for libelle, valeur in champs.items():
@@ -1366,13 +1381,15 @@ async def journal_cloturer(page: Page, cle: str, slot: dict, sortie: float) -> s
         if not l:
             # PE du signal ≠ prix réellement rempli : on prend la ligne OUVERTE la plus proche (tolérance 0,3 %)
             actif = "XAUUSD" if cle.startswith("XAU") else "BTCUSD"
+            # on ne prend jamais une ligne liée à un AUTRE signal Prysm
             proches = [x for x in lignes if x["ouvert"] and x["actif"] == actif and x["direction"] == slot["direction"]
+                       and (not x["sid"] or x["sid"] == slot.get("signal_id"))
                        and abs(x["entry"] - slot["entry"]) <= slot["entry"] * 0.003]
             l = min(proches, key=lambda x: abs(x["entry"] - slot["entry"])) if proches else None
         if l and not l["ouvert"]:
             return "deja"            # Prysm a déjà clôturé l'entrée
         if l and l["ouvert"]:
-            ok = await _editer_ligne(page, l["i"], {"Exit": str(sortie), "Closed at": _paris(None)})
+            ok = await _editer_ligne(page, l["i"], {"Exit": str(sortie), "Closed at": _paris(None)}, l.get("p", 0))
             return "maj" if ok else "echec"
         return "ajoute" if await ajouter_au_journal(page, cle, slot, sortie) else "echec"
     except Exception as e:
@@ -1390,7 +1407,7 @@ async def journal_rouvrir(page: Page, item: dict) -> bool:
             return True
         if l["ouvert"]:
             return True
-        return await _editer_ligne(page, l["i"], {"Exit": "", "Closed at": ""})
+        return await _editer_ligne(page, l["i"], {"Exit": "", "Closed at": ""}, l.get("p", 0))
     except Exception as e:
         log.warning(f"   ⚠️ Journal : réouverture impossible ({e})")
         return False
@@ -1467,6 +1484,10 @@ async def journal_ouvrir(page: Page, item: dict) -> bool:
         lignes = await lire_lignes_journal(page)
         if sid and any(l["sid"] == sid for l in lignes):
             return True
+        actif = "XAUUSD" if cle.startswith("XAU") else "BTCUSD"
+        if any(l["ouvert"] and l["actif"] == actif and l["direction"] == slot["direction"]
+               and abs(l["entry"] - slot["entry"]) <= max(1.0, slot["entry"] * 0.0003) for l in lignes):
+            return True              # une ligne OPEN correspondante existe déjà : pas de doublon
         if not sid:
             return await ajouter_au_journal(page, cle, slot, None)
         await page.goto(SITE_URL + f"signals/{sid}", wait_until="domcontentloaded", timeout=20_000)
@@ -1496,7 +1517,7 @@ async def journal_modifier_pe(page: Page, item: dict) -> bool:
             return False
         if abs(l["entry"] - item["entry"]) < 0.005:
             return True
-        return await _editer_ligne(page, l["i"], {"Entry": str(item["entry"])})
+        return await _editer_ligne(page, l["i"], {"Entry": str(item["entry"])}, l.get("p", 0))
     except Exception as e:
         log.warning(f"   ⚠️ Journal : maj du PE impossible ({e})")
         return False
