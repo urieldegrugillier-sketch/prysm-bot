@@ -418,6 +418,8 @@ async def traiter_updates_telegram(etat: dict) -> None:
                         sl.update({"etat": "OUVERT", "preset": preset, "signal_id": None,
                                    "direction": direction, "entry": pe_m, "tp": tp_m, "sl": sl_m,
                                    "lot": lot_m, "heure": datetime.utcnow().isoformat(), "message_id": None})
+                        sl["heure_ouverture"] = datetime.utcnow().isoformat()
+                        file_journal_ouverture(etat, cle, sl)
                         actif_txt = "XAUUSD" if cle.startswith("XAU") else "BTC/USD"
                         try:
                             await tg_post("sendMessage", {
@@ -479,6 +481,13 @@ async def traiter_updates_telegram(etat: dict) -> None:
                         if not sl.get("pe_signal"):
                             sl["pe_signal"] = ancien
                         sl["entry"] = pe_new
+                        en_att = next((x for x in etat.get("journal_a_ouvrir", []) if x["cle"] == cle), None)
+                        if en_att:
+                            en_att["slot"]["entry"] = pe_new      # ligne pas encore créée : on y met directement le vrai PE
+                        else:
+                            etat.setdefault("journal_pe", []).append({
+                                "cle": cle, "sid": sl.get("signal_id"), "direction": sl["direction"],
+                                "ancien": ancien, "entry": pe_new})
                         actif_k = "XAU/USD" if cle.startswith("XAU") else "BTC/USD"
                         dist_sl = abs(pe_new - sl["sl"])
                         dist_tp = abs(pe_new - sl["tp"])
@@ -563,12 +572,14 @@ async def traiter_updates_telegram(etat: dict) -> None:
             if slot["etat"] == "ALERTÉ" and slot.get("message_id") == msg_id:
                 slot["etat"] = "OUVERT"
                 slot["heure_ouverture"] = datetime.utcnow().isoformat()
+                file_journal_ouverture(etat, cle, slot)
                 log.info(f"✅ Slot {cle} → OUVERT")
                 await _maj_bouton_ferme(chat_id, msg_id, cle)
             elif slot["etat"] == "LIBRE" and str(msg_id) in anciennes:
                 slot.update(anciennes.pop(str(msg_id)))
                 slot["etat"] = "OUVERT"
                 slot["heure_ouverture"] = datetime.utcnow().isoformat()
+                file_journal_ouverture(etat, cle, slot)
                 log.info(f"⏰ OUI tardif accepté pour {cle} → OUVERT")
                 await _maj_bouton_ferme(chat_id, msg_id, cle)
             else:
@@ -1323,11 +1334,13 @@ async def ajouter_au_journal(page: Page, cle: str, slot: dict, sortie: float) ->
         await page.get_by_role("button", name=slot["direction"], exact=True).click()
         await page.get_by_label("Position size", exact=True).fill(str(round(taille, 2)))
         await page.get_by_label("Entry", exact=True).fill(str(slot["entry"]))
-        await page.get_by_label("Exit", exact=True).fill(str(sortie))
+        if sortie is not None:
+            await page.get_by_label("Exit", exact=True).fill(str(sortie))
         await page.get_by_label("Stop Loss", exact=True).fill(str(slot["sl"]))
         await page.get_by_label("Take Profit", exact=True).fill(str(slot["tp"]))
         await page.get_by_label("Opened at", exact=True).fill(_paris(slot.get("heure")))
-        await page.get_by_label("Closed at", exact=True).fill(_paris(None))
+        if sortie is not None:
+            await page.get_by_label("Closed at", exact=True).fill(_paris(None))
         await page.get_by_label("Setup", exact=True).fill(f"{PRESET_DISPLAY.get(slot.get('preset'), slot.get('preset'))} (bot)")
         await page.get_by_role("button", name=re.compile(r"^\s*log trade\s*$", re.I)).last.click(timeout=8_000)
         await page.wait_for_timeout(2000)
@@ -1436,8 +1449,82 @@ async def fermer_via_journal(page: Page, etat: dict, expires: set) -> None:
                 log.warning(f"⚠️ Notification d'expiration impossible : {e}")
 
 
+def file_journal_ouverture(etat: dict, cle: str, slot: dict) -> None:
+    """À l'ouverture d'un trade : ligne OPEN à créer dans le journal Prysm (bouton « I took this trade »)."""
+    etat.setdefault("journal_a_ouvrir", []).append({
+        "cle": cle, "sid": slot.get("signal_id"),
+        "slot": {k: slot.get(k) for k in ("direction", "entry", "sl", "tp", "lot", "heure", "preset", "signal_id")}})
+
+
+async def journal_ouvrir(page: Page, item: dict) -> bool:
+    """Crée la ligne OPEN : via « I took this trade » sur la page du signal (lien Prysm), sinon « Log trade »."""
+    cle, slot, sid = item["cle"], item["slot"], item.get("sid")
+    try:
+        lignes = await lire_lignes_journal(page)
+        if sid and any(l["sid"] == sid for l in lignes):
+            return True
+        if not sid:
+            return await ajouter_au_journal(page, cle, slot, None)
+        await page.goto(SITE_URL + f"signals/{sid}", wait_until="domcontentloaded", timeout=20_000)
+        await page.get_by_role("button", name=re.compile(r"I took this trade", re.I)).first.click(timeout=15_000)
+        await page.wait_for_timeout(800)
+        champs = page.locator("input[type=text]")
+        taille = slot["lot"] * (100 if cle.startswith("XAU") else 1)
+        await champs.nth(0).fill(str(slot["entry"]))
+        await champs.nth(1).fill(str(round(taille, 2)))
+        await page.get_by_role("button", name=re.compile(r"add to journal", re.I)).first.click(timeout=8_000)
+        await page.wait_for_timeout(2000)
+        lignes = await lire_lignes_journal(page)
+        return any(l["sid"] == sid for l in lignes)
+    except Exception as e:
+        log.warning(f"   ⚠️ Journal : création de la ligne {cle} impossible ({e})")
+        return False
+
+
+async def journal_modifier_pe(page: Page, item: dict) -> bool:
+    """Met le vrai PE sur la ligne du journal (après /pe)."""
+    try:
+        lignes = await lire_lignes_journal(page)
+        l = trouver_ligne(lignes, item["cle"], item.get("sid"), item["direction"], item["ancien"])
+        if not l:
+            l = trouver_ligne(lignes, item["cle"], item.get("sid"), item["direction"], item["entry"])
+        if not l:
+            return False
+        if abs(l["entry"] - item["entry"]) < 0.005:
+            return True
+        return await _editer_ligne(page, l["i"], {"Entry": str(item["entry"])})
+    except Exception as e:
+        log.warning(f"   ⚠️ Journal : maj du PE impossible ({e})")
+        return False
+
+
 async def journal_en_attente(page: Page, etat: dict) -> None:
-    """Réouvertures (après Annuler) et clôtures demandées par « /liberer SLOT PRIX »."""
+    """Lignes à ouvrir, PE à corriger, réouvertures (après Annuler) et clôtures demandées par « /liberer SLOT PRIX »."""
+    for item in list(etat.get("journal_a_ouvrir") or []):
+        ok = await journal_ouvrir(page, item)
+        item["essais"] = item.get("essais", 0) + 1
+        if not ok and item["essais"] < 4:
+            continue
+        etat["journal_a_ouvrir"].remove(item)
+        txt = (f"ajouté au journal (PE {fmt_num(item['slot']['entry'])}, lot {item['slot']['lot']:.2f})" if ok
+               else "NON ajouté au journal (à faire à la main : « I took this trade »)")
+        log.info(f"📒 {item['cle']} : {txt}")
+        try:
+            await tg_post("sendMessage", {"chat_id": TELEGRAM_CHAT, "text": f"📒 {item['cle']} {txt}."})
+        except Exception:
+            pass
+    for item in list(etat.get("journal_pe") or []):
+        ok = await journal_modifier_pe(page, item)
+        item["essais"] = item.get("essais", 0) + 1
+        if not ok and item["essais"] < 4:
+            continue
+        etat["journal_pe"].remove(item)
+        txt = f"PE {fmt_num(item['entry'])} mis dans le journal" if ok else "PE NON mis à jour dans le journal (à faire à la main)"
+        log.info(f"📒 {item['cle']} : {txt}")
+        try:
+            await tg_post("sendMessage", {"chat_id": TELEGRAM_CHAT, "text": f"📒 {item['cle']} : {txt}."})
+        except Exception:
+            pass
     for item in list(etat.get("journal_a_rouvrir") or []):
         if await journal_rouvrir(page, item):
             etat["journal_a_rouvrir"].remove(item)
@@ -1563,7 +1650,7 @@ async def main() -> None:
 
     if MODE_CLICS:
         log.info("⚡ Mode clics : pas de demande de signal")
-        if (etat.get("journal_a_rouvrir") or etat.get("journal_a_cloturer")) and not DRY_RUN:
+        if (etat.get("journal_a_rouvrir") or etat.get("journal_a_cloturer") or etat.get("journal_a_ouvrir") or etat.get("journal_pe")) and not DRY_RUN:
             try:
                 await reouvrir_journal_seul(etat)
             except Exception as e:
@@ -1614,7 +1701,7 @@ async def main() -> None:
                 continue
             slots_a_traiter.append((actif, lettre, prefs, cle))
 
-    a_verifier = any(sl["etat"] == "OUVERT" for sl in etat["slots"].values()) or bool(etat.get("journal_a_rouvrir")) or bool(etat.get("journal_a_cloturer"))
+    a_verifier = any(sl["etat"] == "OUVERT" for sl in etat["slots"].values()) or bool(etat.get("journal_a_rouvrir")) or bool(etat.get("journal_a_cloturer")) or bool(etat.get("journal_a_ouvrir")) or bool(etat.get("journal_pe"))
     if not slots_a_traiter and not a_verifier:
         log.info("✅ Aucun slot libre à traiter — fin de passe")
         sauvegarder_etat(etat)
