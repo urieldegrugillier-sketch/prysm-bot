@@ -182,8 +182,8 @@ def sauvegarder_etat(etat: dict) -> None:
 AIDE_COMMANDES = (
     "Commandes du bot :\n"
     "/etat - état des 6 slots (+ pauses)\n"
-    "/ouvrir SLOT preset SENS lot PE SL TP - déclarer un trade ouvert\n"
-    "   ex : /ouvrir XAU_A scalping SELL 0.04 3632.91 3702 3565\n"
+    "/ouvrir SLOT SENS lot PE SL TP - déclarer un trade ouvert (preset auto selon le slot)\n"
+    "   ex : /ouvrir XAU_A SELL 0.04 3632.91 3702 3565\n"
     "/liberer SLOT - libérer un slot (ex : /liberer BTC_B)\n"
     "/liberer SLOT PRIX - libérer + noter la sortie dans le journal Prysm\n"
     "   ex : /liberer XAU_A 3599.5\n"
@@ -387,21 +387,25 @@ async def traiter_updates_telegram(etat: dict) -> None:
                         rep = f"Slot {cle} libéré de force.{extra}"
                     else:
                         rep = f"Slot inconnu : {cle}"
-                elif cmd == "/ouvrir" and len(parts) >= 8:
+                elif cmd == "/ouvrir" and len(parts) >= 7:
                     # /ouvrir XAU_A short-term SELL 0.04 3605.66 3667 3545
                     cle = parts[1].upper().replace("-", "_")
                     sl = etat["slots"].get(cle)
                     noms = {v.lower(): k for k, v in PRESET_DISPLAY.items()}
                     noms.update({k: k for k in PRESET_DISPLAY})
-                    preset = noms.get(parts[2].lower())
+                    # preset facultatif : déduit de la lettre du slot (A scalping, B intraday, C swing)
+                    if parts[2].lower() in noms:
+                        preset, reste = noms[parts[2].lower()], parts[3:]
+                    else:
+                        preset, reste = {"A": "scalping", "B": "intraday", "C": "swing"}.get(cle[-1:]), parts[2:]
                     try:
-                        direction = parts[3].upper()
-                        lot_m, pe_m, sl_m, tp_m = (float(x.replace(",", ".")) for x in parts[4:8])
+                        direction = reste[0].upper()
+                        lot_m, pe_m, sl_m, tp_m = (float(x.replace(",", ".")) for x in reste[1:5])
                         assert direction in ("BUY", "SELL") and preset and sl
                     except Exception:
                         sl = None
                     if not sl:
-                        rep = "Format : /ouvrir XAU_A short-term SELL 0.04 3605.66 3667 3545"
+                        rep = "Format : /ouvrir XAU_A SELL 0.04 3605.66 3667 3545"
                     elif sl["etat"] == "OUVERT":
                         rep = f"Slot {cle} déjà occupé par un trade ouvert (utilise /liberer {cle} d'abord)."
                     else:
