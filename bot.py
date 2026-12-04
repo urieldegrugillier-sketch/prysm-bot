@@ -461,6 +461,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
                                 })
                             except Exception:
                                 pass
+                        (etat.get("pauses") or {}).pop(cle, None)      # slot occupé : plus de pause à afficher
                         sl.update({"etat": "OUVERT", "preset": preset, "signal_id": None,
                                    "direction": direction, "entry": pe_m, "tp": tp_m, "sl": sl_m,
                                    "lot": lot_m, "heure": datetime.utcnow().isoformat(), "message_id": None})
@@ -569,7 +570,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
                     rep = "\n".join(
                         f"{k} : {v['etat']}" + (f" ({v.get('direction')} {v['lot']:.2f})" if v['etat'] != 'LIBRE' and v.get('lot') else "")
                         for k, v in etat["slots"].items())
-                    pz = [k for k in (etat.get("pauses") or {}) if en_pause(etat, k)]
+                    pz = [k for k in (etat.get("pauses") or {}) if en_pause(etat, k) and etat["slots"].get(k, {}).get("etat") == "LIBRE"]
                     if pz:
                         rep += "\n⏸️ En pause :"
                         for k in pz:
