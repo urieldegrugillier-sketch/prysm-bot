@@ -192,9 +192,9 @@ ALIAS_COMMANDES = {
 # menu affiché par Telegram quand on tape « / » (noms en minuscules sans accents)
 MENU_TELEGRAM = [
     ("etat", "Voir mes 6 slots et les pauses"),
-    ("trade", "Détails d'un trade : /trade XAU_A"),
-    ("entree", "Mon vrai prix d'entrée après un OUI : /entree XAU_A 3636.05"),
-    ("sortie", "J'ai fermé sur MT5 : /sortie XAU_A 3599.5"),
+    ("trade", "Détails d'un trade (choisis le slot)"),
+    ("entree", "Mon vrai prix d'entrée après un OUI (choisis le slot, puis envoie le prix)"),
+    ("sortie", "J'ai fermé sur MT5 (choisis le slot, puis envoie le prix de sortie)"),
     ("pris", "J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP"),
     ("reprendre", "Annuler toutes les pauses"),
     ("test", "Envoyer 2 alertes d'exemple"),
@@ -205,7 +205,8 @@ AIDE_COMMANDES = (
     "Que veux-tu faire ?\n"
     "\n"
     "👀 Voir mes trades : /etat\n"
-    "🔎 Détails d'un trade : /trade XAU_A\n"
+    "🔎 Détails d'un trade : /trade (ou /trade XAU_A)\n"
+    "ℹ️ /entree, /sortie et /trade tout seuls : le bot te propose les slots en boutons\n"
     "\n"
     "✅ J'ai dit OUI mais mon prix d'entrée est différent :\n"
     "   /entree XAU_A 3636.05\n"
@@ -385,6 +386,83 @@ async def traiter_updates_telegram(etat: dict) -> None:
         else:
             eclates.append(u)
     updates = eclates
+
+    # --- Saisie guidée : « /entree » seul -> boutons des slots -> prix tapé ensuite ---
+    def _norm_cmd(mot: str) -> str:
+        c0 = "".join(c for c in unicodedata.normalize("NFD", mot.lower().split("@")[0]) if unicodedata.category(c) != "Mn")
+        return ALIAS_COMMANDES.get(c0, c0)
+
+    NOMS_CMD = {"/pe": "prix d'entrée réel", "/liberer": "sortie", "/info": "détails"}
+    guides = []
+    for u in updates:
+        uid = u["update_id"]
+        cbq = u.get("callback_query")
+        m = u.get("message") or {}
+        txt = (m.get("text") or "").strip()
+        if cbq and (cbq.get("data") or "").startswith("cmd:"):
+            _, c, cle = cbq["data"].split(":", 2)
+            try:
+                await tg_post("answerCallbackQuery", {"callback_query_id": cbq["id"]})
+            except Exception:
+                pass
+            if c in ("/pe", "/liberer"):
+                etat["saisie_attendue"] = {"cmd": c, "cle": cle, "t": datetime.utcnow().isoformat()}
+                invite = (f"{cle} : envoie le prix d'entrée réel (ex : 3636.05)" if c == "/pe"
+                          else f"{cle} : envoie le prix de sortie (ex : 3599.5), ou « sans » pour libérer sans prix")
+                try:
+                    await tg_post("sendMessage", {"chat_id": TELEGRAM_CHAT, "text": invite})
+                except Exception:
+                    pass
+                etat["telegram_offset"] = uid + 1
+                continue
+            guides.append({"update_id": uid, "message": {"chat": {"id": TELEGRAM_CHAT}, "text": f"{c} {cle}"}})
+            continue
+        if cbq or str(m.get("chat", {}).get("id")) != str(TELEGRAM_CHAT) or not txt:
+            guides.append(u)
+            continue
+        att = etat.get("saisie_attendue")
+        if att and not txt.startswith("/"):
+            try:
+                recent = (datetime.utcnow() - datetime.fromisoformat(att["t"])).total_seconds() < 600
+            except Exception:
+                recent = False
+            val = txt.replace(",", ".")
+            if recent and att["cmd"] == "/liberer" and val.lower() in ("sans", "non", "rien", "-"):
+                etat.pop("saisie_attendue", None)
+                guides.append({**u, "message": {**m, "text": f"/liberer {att['cle']}"}})
+                continue
+            try:
+                float(val)
+                ok_num = True
+            except ValueError:
+                ok_num = False
+            if recent and ok_num:
+                etat.pop("saisie_attendue", None)
+                guides.append({**u, "message": {**m, "text": f"{att['cmd']} {att['cle']} {val}"}})
+                continue
+        if txt.startswith("/") and len(txt.split()) == 1 and _norm_cmd(txt) in NOMS_CMD:
+            c = _norm_cmd(txt)
+            ouverts = [(k, v) for k, v in etat["slots"].items() if v["etat"] == "OUVERT"]
+            etat["telegram_offset"] = uid + 1
+            if not ouverts:
+                msg_txt, markup = "Aucun trade ouvert.", None
+            else:
+                msg_txt = {"/pe": "Quel trade ? (puis envoie ton prix d'entrée réel)",
+                           "/liberer": "Quel trade as-tu fermé ? (puis envoie le prix de sortie)",
+                           "/info": "Quel trade ?"}[c]
+                markup = {"inline_keyboard": [[{
+                    "text": f"{k} · {v.get('direction')} {v.get('lot', 0):.2f} @ {fmt_num(v.get('entry'))}",
+                    "callback_data": f"cmd:{c}:{k}"}] for k, v in ouverts]}
+            try:
+                payload = {"chat_id": TELEGRAM_CHAT, "text": msg_txt}
+                if markup:
+                    payload["reply_markup"] = markup
+                await tg_post("sendMessage", payload)
+            except Exception as e:
+                log.warning(f"⚠️ Choix de slot impossible : {e}")
+            continue
+        guides.append(u)
+    updates = guides
 
     for upd in updates:
         etat["telegram_offset"] = upd["update_id"] + 1
