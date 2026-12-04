@@ -179,22 +179,50 @@ def sauvegarder_etat(etat: dict) -> None:
     log.info("💾 État sauvegardé dans state.json")
 
 
+# noms intuitifs -> nom interne (les anciens noms marchent toujours)
+ALIAS_COMMANDES = {
+    "/pris": "/ouvrir", "/ouvert": "/ouvrir", "/entre": "/ouvrir",
+    "/sortie": "/liberer", "/ferme": "/liberer", "/fermer": "/liberer", "/cloture": "/liberer", "/close": "/liberer",
+    "/entree": "/pe", "/prix": "/pe", "/fill": "/pe",
+    "/trade": "/info", "/detail": "/info", "/details": "/info",
+    "/trades": "/etat", "/slots": "/etat", "/statut": "/etat", "/status": "/etat",
+    "/pauses": "/reprendre", "/reprise": "/reprendre",
+}
+
+# menu affiché par Telegram quand on tape « / » (noms en minuscules sans accents)
+MENU_TELEGRAM = [
+    ("etat", "Voir mes 6 slots et les pauses"),
+    ("trade", "Détails d'un trade : /trade XAU_A"),
+    ("entree", "Mon vrai prix d'entrée après un OUI : /entree XAU_A 3636.05"),
+    ("sortie", "J'ai fermé sur MT5 : /sortie XAU_A 3599.5"),
+    ("pris", "J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP"),
+    ("reprendre", "Annuler toutes les pauses"),
+    ("test", "Envoyer 2 alertes d'exemple"),
+    ("aide", "Liste des commandes"),
+]
+
 AIDE_COMMANDES = (
-    "Commandes du bot :\n"
-    "/etat - état des 6 slots (+ pauses)\n"
-    "/ouvrir SLOT SENS lot PE SL TP - déclarer un trade ouvert (preset auto selon le slot)\n"
-    "   ex : /ouvrir XAU_A SELL 0.04 3632.91 3702 3565\n"
-    "/liberer SLOT - libérer un slot (ex : /liberer BTC_B)\n"
-    "/liberer SLOT PRIX - libérer + noter la sortie dans le journal Prysm\n"
-    "   ex : /liberer XAU_A 3599.5\n"
-    "/info SLOT - détails d'un trade (ex : /info BTC_A)\n"
-    "/pe SLOT PRIX - corriger le PE réellement rempli après un OUI\n"
+    "Que veux-tu faire ?\n"
+    "\n"
+    "👀 Voir mes trades : /etat\n"
+    "🔎 Détails d'un trade : /trade XAU_A\n"
+    "\n"
+    "✅ J'ai dit OUI mais mon prix d'entrée est différent :\n"
+    "   /entree XAU_A 3636.05\n"
     "   (refusé si hors SL-TP ou à plus de 1 % du signal ; ajoute « force » pour imposer)\n"
-    "   ex : /pe XAU_A 3636.05\n"
-    "/reprendre - annuler toutes les pauses\n"
-    "/test - envoie 2 alertes d'exemple (BUY et SELL)\n"
-    "/aide - cette liste\n"
-    "Slots : XAU_A/B/C (gold), BTC_A/B/C (bitcoin)"
+    "\n"
+    "🔒 J'ai fermé un trade sur MT5 :\n"
+    "   /sortie XAU_A 3599.5 (avec le prix de sortie, le journal Prysm est mis à jour)\n"
+    "   /sortie XAU_A (sans prix : libère juste le slot)\n"
+    "\n"
+    "➕ J'ai pris un trade qui ne vient pas d'une alerte :\n"
+    "   /pris XAU_A SELL 0.04 3632.91 3702 3565\n"
+    "\n"
+    "⏸️ Annuler les pauses : /reprendre\n"
+    "🧪 Alertes d'exemple : /test\n"
+    "\n"
+    "Slots : XAU_A/B/C (gold), BTC_A/B/C (bitcoin)\n"
+    "Les anciens noms marchent aussi : /ouvrir, /liberer, /pe, /info"
 )
 
 
@@ -284,6 +312,19 @@ async def _maj_bouton_ferme(chat_id, msg_id, cle: str) -> None:
         log.warning(f"⚠️ Impossible de modifier le message : {e}")
 
 
+async def maj_menu_telegram(etat: dict) -> None:
+    """Enregistre le menu des commandes (tapé « / » dans Telegram) quand il change."""
+    signature = json.dumps(MENU_TELEGRAM, ensure_ascii=False)
+    if etat.get("menu_commandes") == signature:
+        return
+    try:
+        await tg_post("setMyCommands", {"commands": [{"command": c, "description": d[:256]} for c, d in MENU_TELEGRAM]})
+        etat["menu_commandes"] = signature
+        log.info("📋 Menu des commandes Telegram mis à jour")
+    except Exception as e:
+        log.warning(f"⚠️ Menu Telegram non mis à jour : {e}")
+
+
 async def traiter_updates_telegram(etat: dict) -> None:
     """
     Récupère les callback_query Telegram et met à jour l'état des slots.
@@ -356,6 +397,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
                 parts = txt.split()
                 # sans accents : /libérer = /liberer
                 cmd = "".join(c for c in unicodedata.normalize("NFD", parts[0].lower().split("@")[0]) if unicodedata.category(c) != "Mn")
+                cmd = ALIAS_COMMANDES.get(cmd, cmd)
                 if cmd == "/liberer" and len(parts) > 1:
                     cle = parts[1].upper().replace("-", "_")
                     sl = etat["slots"].get(cle)
@@ -522,7 +564,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
                                f"Slot {cle.split('_')[-1]} · {PRESET_DISPLAY.get(sl.get('preset'), sl.get('preset'))}\n"
                                f"{'Pris' if sl['etat'] == 'OUVERT' else 'Alerté'} le {quand} ({sl['etat']})")
                 elif cmd == "/info":
-                    rep = "Exemple : /info BTC_A"
+                    rep = "Exemple : /trade BTC_A"
                 elif cmd == "/etat":
                     rep = "\n".join(
                         f"{k} : {v['etat']}" + (f" ({v.get('direction')} {v['lot']:.2f})" if v['etat'] != 'LIBRE' and v.get('lot') else "")
@@ -1671,6 +1713,7 @@ async def main() -> None:
     etat = charger_etat()
 
     # 2. Traiter les updates Telegram (confirmations, refus, fermetures)
+    await maj_menu_telegram(etat)
     await traiter_updates_telegram(etat)
 
     if MODE_CLICS:
