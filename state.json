@@ -67,16 +67,16 @@
       "derniere_alerte": null
     },
     "BTC_A": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "scalping",
+      "signal_id": "91a22fa5-d137-42ec-8d81-65006c399019",
+      "direction": "SELL",
+      "entry": 48612.72,
+      "tp": 46590.0,
+      "sl": 50640.0,
+      "lot": 0.13,
+      "heure": "2026-12-04T20:02:20.995759",
+      "message_id": 377,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -88,7 +88,8 @@
         "d3f763eb-cc0e-4017-8da8-b49f94454283",
         "8baf26a1-843c-4e60-9409-b6f8c7feaec0",
         "92dfe0ac-6b15-4b91-b42b-a97ecbddec66",
-        "20115167-2572-4a90-b0fb-02bede47967d"
+        "20115167-2572-4a90-b0fb-02bede47967d",
+        "91a22fa5-d137-42ec-8d81-65006c399019"
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
