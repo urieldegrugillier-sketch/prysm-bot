@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358687,
+  "telegram_offset": 933358689,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -255,7 +255,7 @@
         "preset": "scalping",
         "signal_id": "989037b7-9f84-48f1-934d-18de9cffe517"
       },
-      "essais": 2
+      "essais": 3
     }
   ],
   "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade : /trade XAU_A\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI : /entree XAU_A 3636.05\"], [\"sortie\", \"J'ai fermé sur MT5 : /sortie XAU_A 3599.5\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
