@@ -1,17 +1,17 @@
 {
-  "telegram_offset": 933358658,
+  "telegram_offset": 933358659,
   "slots": {
     "XAU_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "8e7e09fc-889f-454f-ad55-49fea9e15938",
-      "direction": "BUY",
-      "entry": 3665.16,
-      "tp": 3810.0,
-      "sl": 3695.0,
-      "lot": 0.05,
-      "heure": "2026-12-03T14:32:08.120452",
-      "message_id": 277,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -23,8 +23,8 @@
       "expire_notifie": true,
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-03T14:39:38.950892",
-      "pe_signal": 3753.23
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "XAU_B": {
       "etat": "OUVERT",
