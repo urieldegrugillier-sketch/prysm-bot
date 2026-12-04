@@ -1,8 +1,8 @@
 {
-  "telegram_offset": 933358684,
+  "telegram_offset": 933358685,
   "slots": {
     "XAU_A": {
-      "etat": "ALERTÉ",
+      "etat": "OUVERT",
       "preset": "scalping",
       "signal_id": "989037b7-9f84-48f1-934d-18de9cffe517",
       "direction": "BUY",
@@ -25,7 +25,7 @@
       "expire_notifie": true,
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": null,
+      "heure_ouverture": "2026-12-04T17:02:52.193234",
       "pe_signal": null
     },
     "XAU_B": {
@@ -241,6 +241,22 @@
   ],
   "journal_a_cloturer": [],
   "journal_pe": [],
-  "journal_a_ouvrir": [],
+  "journal_a_ouvrir": [
+    {
+      "cle": "XAU_A",
+      "sid": "989037b7-9f84-48f1-934d-18de9cffe517",
+      "slot": {
+        "direction": "BUY",
+        "entry": 3766.53,
+        "sl": 3717.0,
+        "tp": 3816.0,
+        "lot": 0.05,
+        "heure": "2026-12-04T17:02:20.918162",
+        "preset": "scalping",
+        "signal_id": "989037b7-9f84-48f1-934d-18de9cffe517"
+      },
+      "essais": 1
+    }
+  ],
   "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade : /trade XAU_A\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI : /entree XAU_A 3636.05\"], [\"sortie\", \"J'ai fermé sur MT5 : /sortie XAU_A 3599.5\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
 }
