@@ -213,22 +213,6 @@
   ],
   "journal_a_cloturer": [],
   "journal_pe": [],
-  "journal_a_ouvrir": [
-    {
-      "cle": "XAU_B",
-      "sid": "09844c66-f8fa-421b-9056-68a4a797be8e",
-      "slot": {
-        "direction": "SELL",
-        "entry": 3726.05,
-        "sl": 3829.0,
-        "tp": 3604.0,
-        "lot": 0.03,
-        "heure": "2026-12-04T14:32:11.666866",
-        "preset": "intraday",
-        "signal_id": "09844c66-f8fa-421b-9056-68a4a797be8e"
-      },
-      "essais": 3
-    }
-  ],
+  "journal_a_ouvrir": [],
   "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade : /trade XAU_A\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI : /entree XAU_A 3636.05\"], [\"sortie\", \"J'ai fermé sur MT5 : /sortie XAU_A 3599.5\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
 }
