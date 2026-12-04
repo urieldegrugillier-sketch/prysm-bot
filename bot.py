@@ -405,12 +405,23 @@ async def traiter_updates_telegram(etat: dict) -> None:
                 await tg_post("answerCallbackQuery", {"callback_query_id": cbq["id"]})
             except Exception:
                 pass
+            if c == "annuler":
+                etat.pop("saisie_attendue", None)
+                mm = cbq.get("message") or {}
+                try:
+                    await tg_post("editMessageText", {"chat_id": mm.get("chat", {}).get("id", TELEGRAM_CHAT),
+                                                      "message_id": mm.get("message_id"), "text": "Annulé."})
+                except Exception:
+                    pass
+                etat["telegram_offset"] = uid + 1
+                continue
             if c in ("/pe", "/liberer"):
                 etat["saisie_attendue"] = {"cmd": c, "cle": cle, "t": datetime.utcnow().isoformat()}
                 invite = (f"{cle} : envoie le prix d'entrée réel (ex : 3636.05)" if c == "/pe"
                           else f"{cle} : envoie le prix de sortie (ex : 3599.5), ou « sans » pour libérer sans prix")
                 try:
-                    await tg_post("sendMessage", {"chat_id": TELEGRAM_CHAT, "text": invite})
+                    await tg_post("sendMessage", {"chat_id": TELEGRAM_CHAT, "text": invite,
+                                                  "reply_markup": {"inline_keyboard": [[{"text": "❌ Annuler", "callback_data": "cmd:annuler:-"}]]}})
                 except Exception:
                     pass
                 etat["telegram_offset"] = uid + 1
@@ -421,6 +432,14 @@ async def traiter_updates_telegram(etat: dict) -> None:
             guides.append(u)
             continue
         att = etat.get("saisie_attendue")
+        if att and txt.lower().strip(" /!.") in ("annuler", "annule", "stop", "cancel"):
+            etat.pop("saisie_attendue", None)
+            etat["telegram_offset"] = uid + 1
+            try:
+                await tg_post("sendMessage", {"chat_id": TELEGRAM_CHAT, "text": "Annulé."})
+            except Exception:
+                pass
+            continue
         if att and not txt.startswith("/"):
             try:
                 recent = (datetime.utcnow() - datetime.fromisoformat(att["t"])).total_seconds() < 600
@@ -452,7 +471,7 @@ async def traiter_updates_telegram(etat: dict) -> None:
                            "/info": "Quel trade ?"}[c]
                 markup = {"inline_keyboard": [[{
                     "text": f"{k} · {v.get('direction')} {v.get('lot', 0):.2f} @ {fmt_num(v.get('entry'))}",
-                    "callback_data": f"cmd:{c}:{k}"}] for k, v in ouverts]}
+                    "callback_data": f"cmd:{c}:{k}"}] for k, v in ouverts] + [[{"text": "❌ Annuler", "callback_data": "cmd:annuler:-"}]]}
             try:
                 payload = {"chat_id": TELEGRAM_CHAT, "text": msg_txt}
                 if markup:
