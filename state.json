@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358674,
+  "telegram_offset": 933358675,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -28,15 +28,15 @@
       "pe_signal": 3705.48
     },
     "XAU_B": {
-      "etat": "LIBRE",
-      "preset": null,
+      "etat": "OUVERT",
+      "preset": "intraday",
       "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
+      "direction": "SELL",
+      "entry": 3636.71,
+      "tp": 3530.44,
+      "sl": 3730.56,
+      "lot": 0.03,
+      "heure": "2026-12-04T13:59:35.982490",
       "message_id": null,
       "signaux_connus": [
         "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
@@ -44,22 +44,22 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": null,
+      "heure_ouverture": "2026-12-04T13:59:35.982538",
       "pe_signal": null
     },
     "XAU_C": {
-      "etat": "LIBRE",
-      "preset": null,
+      "etat": "OUVERT",
+      "preset": "swing",
       "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
+      "direction": "SELL",
+      "entry": 3636.05,
+      "tp": 3075.0,
+      "sl": 3848.0,
+      "lot": 0.01,
+      "heure": "2026-12-04T13:59:37.109203",
       "message_id": null,
       "signaux_connus": [],
-      "heure_ouverture": null,
+      "heure_ouverture": "2026-12-04T13:59:37.109220",
       "pe_signal": null,
       "anciennes_alertes": {},
       "derniere_alerte": null
@@ -214,5 +214,6 @@
     "b53eb4b0-c790-47a8-9171-13c35d7efa87"
   ],
   "journal_a_cloturer": [],
-  "journal_pe": []
+  "journal_pe": [],
+  "journal_a_ouvrir": []
 }
