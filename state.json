@@ -2,16 +2,16 @@
   "telegram_offset": 933358689,
   "slots": {
     "XAU_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "989037b7-9f84-48f1-934d-18de9cffe517",
-      "direction": "BUY",
-      "entry": 3766.36,
-      "tp": 3816.0,
-      "sl": 3717.0,
-      "lot": 0.05,
-      "heure": "2026-12-04T17:02:20.918162",
-      "message_id": 361,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -25,8 +25,8 @@
       "expire_notifie": true,
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-04T17:02:52.193234",
-      "pe_signal": 3766.53
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "XAU_B": {
       "etat": "OUVERT",
@@ -208,30 +208,29 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "scalping",
-        "signal_id": "8912a114-d4a6-43a8-ae36-20f8f392e27a",
+        "signal_id": "989037b7-9f84-48f1-934d-18de9cffe517",
         "direction": "BUY",
-        "entry": 3708.26,
-        "tp": 3751.0,
-        "sl": 3659.0,
-        "lot": 0.06,
-        "heure": "2026-12-04T13:47:03.419145",
-        "message_id": 322,
+        "entry": 3766.36,
+        "tp": 3816.0,
+        "sl": 3717.0,
+        "lot": 0.05,
+        "heure": "2026-12-04T17:02:20.918162",
+        "message_id": 361,
         "expire_notifie": true,
         "derniere_alerte": null,
-        "heure_ouverture": "2026-12-04T13:48:41.379455",
-        "pe_signal": 3705.48
+        "heure_ouverture": "2026-12-04T17:02:52.193234",
+        "pe_signal": 3766.53
       },
-      "message_id": 358,
-      "entry": 3708.26,
-      "exit": 3751.0,
+      "message_id": 371,
+      "entry": 3766.36,
+      "exit": null,
       "journal": true,
-      "sid": "8912a114-d4a6-43a8-ae36-20f8f392e27a",
-      "prysm_id": "8912a114-d4a6-43a8-ae36-20f8f392e27a",
+      "sid": "989037b7-9f84-48f1-934d-18de9cffe517",
       "direction": "BUY"
     }
   },
   "pauses": {
-    "XAU_A": "2026-12-04T16:49:45.911511"
+    "XAU_A": "2026-12-04T17:47:14.775447"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
@@ -241,22 +240,6 @@
   ],
   "journal_a_cloturer": [],
   "journal_pe": [],
-  "journal_a_ouvrir": [
-    {
-      "cle": "XAU_A",
-      "sid": "989037b7-9f84-48f1-934d-18de9cffe517",
-      "slot": {
-        "direction": "BUY",
-        "entry": 3766.36,
-        "sl": 3717.0,
-        "tp": 3816.0,
-        "lot": 0.05,
-        "heure": "2026-12-04T17:02:20.918162",
-        "preset": "scalping",
-        "signal_id": "989037b7-9f84-48f1-934d-18de9cffe517"
-      },
-      "essais": 3
-    }
-  ],
-  "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade : /trade XAU_A\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI : /entree XAU_A 3636.05\"], [\"sortie\", \"J'ai fermé sur MT5 : /sortie XAU_A 3599.5\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
+  "journal_a_ouvrir": [],
+  "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade (choisis le slot)\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI (choisis le slot, puis envoie le prix)\"], [\"sortie\", \"J'ai fermé sur MT5 (choisis le slot, puis envoie le prix de sortie)\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
 }
