@@ -398,6 +398,12 @@ async def traiter_updates_telegram(etat: dict) -> None:
                 # sans accents : /libérer = /liberer
                 cmd = "".join(c for c in unicodedata.normalize("NFD", parts[0].lower().split("@")[0]) if unicodedata.category(c) != "Mn")
                 cmd = ALIAS_COMMANDES.get(cmd, cmd)
+                if cmd == "/ouvrir" and len(parts) == 3:
+                    try:
+                        float(parts[2].replace(",", "."))
+                        cmd = "/pe"            # « /pris XAU_B 3726.05 » = corriger le prix d'entrée
+                    except ValueError:
+                        pass
                 if cmd == "/liberer" and len(parts) > 1:
                     cle = parts[1].upper().replace("-", "_")
                     sl = etat["slots"].get(cle)
@@ -1472,7 +1478,17 @@ async def fermer_via_journal(page: Page, etat: dict, expires: set) -> None:
             debut = datetime.fromisoformat(slot["heure"]).date() - timedelta(days=1)
         except Exception:
             debut = None
-        cand = [l for l in lignes if debut is None or l.get("date") is None or l["date"].date() >= debut]
+        # signaux Prysm appartenant à un AUTRE slot (ouvert ou fermé récemment) : jamais utilisés pour celui-ci
+        autres = set()
+        for c2, s2 in etat["slots"].items():
+            if c2 != cle and s2.get("signal_id"):
+                autres.add(s2["signal_id"])
+        for c2, f2 in (etat.get("fermetures_auto") or {}).items():
+            if c2 != cle:
+                autres.update(x for x in (f2.get("sid"), f2.get("prysm_id")) if x)
+        cand = [l for l in lignes
+                if (debut is None or l.get("date") is None or l["date"].date() >= debut or l["ouvert"])
+                and (not l["sid"] or l["sid"] not in autres or l["sid"] == slot.get("signal_id"))]
         l = trouver_ligne(cand, cle, slot.get("signal_id"), slot["direction"], slot["entry"])
         if not l and slot.get("pe_signal"):
             l = trouver_ligne(cand, cle, slot.get("signal_id"), slot["direction"], slot["pe_signal"])
