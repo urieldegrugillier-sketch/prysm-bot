@@ -1647,9 +1647,23 @@ async def journal_ouvrir(page: Page, item: dict) -> bool:
         if not sid:
             return await ajouter_au_journal(page, cle, slot, None)
         await page.goto(SITE_URL + f"signals/{sid}", wait_until="domcontentloaded", timeout=20_000)
-        await page.get_by_role("button", name=re.compile(r"I took this trade", re.I)).first.click(timeout=15_000)
-        await page.wait_for_timeout(800)
+        try:
+            await page.wait_for_load_state("networkidle", timeout=15_000)    # le bouton réagit seulement une fois la page chargée
+        except Exception:
+            pass
+        await page.wait_for_timeout(2500)
+        bouton = page.get_by_role("button", name=re.compile(r"I took this trade", re.I)).first
         champs = page.locator("input[type=text]")
+        for _essai in range(4):
+            await bouton.click(timeout=15_000)
+            try:
+                await champs.first.wait_for(state="visible", timeout=6_000)
+                break
+            except Exception:
+                await page.wait_for_timeout(2000)
+        else:
+            raise RuntimeError("formulaire « I took this trade » non ouvert")
+        await page.wait_for_timeout(500)
         taille = slot["lot"] * (100 if cle.startswith("XAU") else 1)
         await champs.nth(0).fill(str(slot["entry"]))
         await champs.nth(1).fill(str(round(taille, 2)))
@@ -1659,6 +1673,11 @@ async def journal_ouvrir(page: Page, item: dict) -> bool:
         return any(l["sid"] == sid for l in lignes)
     except Exception as e:
         log.warning(f"   ⚠️ Journal : création de la ligne {cle} impossible ({e})")
+        try:
+            apercu = (await page.inner_text("body"))[:400].replace("\n", " | ")
+            log.warning(f"   ↳ page vue par le bot : {page.url} - {apercu}")
+        except Exception:
+            pass
         return False
 
 
