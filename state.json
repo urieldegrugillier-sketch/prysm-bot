@@ -29,16 +29,16 @@
       "pe_signal": 3766.53
     },
     "XAU_B": {
-      "etat": "OUVERT",
-      "preset": "intraday",
-      "signal_id": "09844c66-f8fa-421b-9056-68a4a797be8e",
-      "direction": "SELL",
-      "entry": 3726.05,
-      "tp": 3604.0,
-      "sl": 3829.0,
-      "lot": 0.03,
-      "heure": "2026-12-04T14:32:11.666866",
-      "message_id": 346,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
         "42d73a90-d849-44da-83e3-b8b3da70402f",
@@ -46,8 +46,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-04T14:34:38.129907",
-      "pe_signal": 3728.59
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "XAU_C": {
       "etat": "OUVERT",
@@ -188,27 +188,30 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "intraday",
-        "signal_id": "42d73a90-d849-44da-83e3-b8b3da70402f",
+        "signal_id": "09844c66-f8fa-421b-9056-68a4a797be8e",
         "direction": "SELL",
-        "entry": 3636.71,
-        "tp": 3531.0,
-        "sl": 3731.0,
+        "entry": 3726.05,
+        "tp": 3604.0,
+        "sl": 3829.0,
         "lot": 0.03,
-        "heure": "2026-12-04T07:02:09.076028",
-        "message_id": 310,
+        "heure": "2026-12-04T14:32:11.666866",
+        "message_id": 346,
         "derniere_alerte": null,
-        "heure_ouverture": "2026-12-04T07:06:23.282530",
-        "pe_signal": 3641.62
+        "heure_ouverture": "2026-12-04T14:34:38.129907",
+        "pe_signal": 3728.59
       },
-      "message_id": 320,
-      "entry": 3636.71,
-      "exit": null,
+      "message_id": 392,
+      "entry": 3726.05,
+      "exit": 3829.0,
       "journal": true,
-      "sid": "42d73a90-d849-44da-83e3-b8b3da70402f",
+      "sid": "09844c66-f8fa-421b-9056-68a4a797be8e",
+      "prysm_id": "09844c66-f8fa-421b-9056-68a4a797be8e",
       "direction": "SELL"
     }
   },
-  "pauses": {},
+  "pauses": {
+    "XAU_B": "2026-12-05T08:32:12.240455"
+  },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
