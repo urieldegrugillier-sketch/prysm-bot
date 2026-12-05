@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358695,
+  "telegram_offset": 933358697,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -67,16 +67,16 @@
       "derniere_alerte": null
     },
     "BTC_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "91a22fa5-d137-42ec-8d81-65006c399019",
-      "direction": "SELL",
-      "entry": 48558.94,
-      "tp": 46590.0,
-      "sl": 50640.0,
-      "lot": 0.13,
-      "heure": "2026-12-04T20:02:20.995759",
-      "message_id": 377,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -93,20 +93,20 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-04T20:02:52.313148",
-      "pe_signal": 48612.72
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "BTC_B": {
-      "etat": "OUVERT",
-      "preset": "intraday",
-      "signal_id": "23792084-6379-4ec4-9fca-5ffab4488f82",
-      "direction": "SELL",
-      "entry": 51482.07,
-      "tp": 46020.0,
-      "sl": 55745.0,
-      "lot": 0.06,
-      "heure": "2026-12-04T10:32:01.245566",
-      "message_id": 316,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "3612eb57-ae92-4178-bd59-6e82e6a796eb",
         "00da6d8a-b81d-48c3-b794-6c41ccfa34d3",
@@ -114,9 +114,9 @@
         "23792084-6379-4ec4-9fca-5ffab4488f82"
       ],
       "anciennes_alertes": {},
-      "heure_ouverture": "2026-12-04T10:32:19.891642",
+      "heure_ouverture": null,
       "derniere_alerte": null,
-      "pe_signal": 51421.12
+      "pe_signal": null
     },
     "BTC_C": {
       "etat": "OUVERT",
@@ -206,9 +206,7 @@
       "direction": "SELL"
     }
   },
-  "pauses": {
-    "BTC_A": "2026-12-04T19:46:13.899320"
-  },
+  "pauses": {},
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
