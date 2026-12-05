@@ -98,21 +98,22 @@
       "pe_signal": 43234.92
     },
     "BTC_B": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "intraday",
+      "signal_id": "d987201d-a20f-4a25-9850-46c5769d9650",
+      "direction": "SELL",
+      "entry": 43241.25,
+      "tp": 35970.0,
+      "sl": 49065.0,
+      "lot": 0.05,
+      "heure": "2026-12-05T17:02:02.425068",
+      "message_id": 399,
       "signaux_connus": [
         "3612eb57-ae92-4178-bd59-6e82e6a796eb",
         "00da6d8a-b81d-48c3-b794-6c41ccfa34d3",
         "09382ef7-5c19-40ef-8379-15e19e11f704",
-        "23792084-6379-4ec4-9fca-5ffab4488f82"
+        "23792084-6379-4ec4-9fca-5ffab4488f82",
+        "d987201d-a20f-4a25-9850-46c5769d9650"
       ],
       "anciennes_alertes": {},
       "heure_ouverture": null,
