@@ -233,22 +233,6 @@
   ],
   "journal_a_cloturer": [],
   "journal_pe": [],
-  "journal_a_ouvrir": [
-    {
-      "cle": "XAU_C",
-      "sid": "1cacb0ca-a1ab-4565-9876-b8db58d5ddac",
-      "slot": {
-        "direction": "SELL",
-        "entry": 3778.86,
-        "sl": 4032.0,
-        "tp": 3150.0,
-        "lot": 0.01,
-        "heure": "2026-12-10T12:03:44.908736",
-        "preset": "swing",
-        "signal_id": "1cacb0ca-a1ab-4565-9876-b8db58d5ddac"
-      },
-      "essais": 2
-    }
-  ],
+  "journal_a_ouvrir": [],
   "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade (choisis le slot)\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI (choisis le slot, puis envoie le prix)\"], [\"sortie\", \"J'ai fermé sur MT5 (choisis le slot, puis envoie le prix de sortie)\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
 }
