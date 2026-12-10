@@ -1,12 +1,12 @@
 {
-  "telegram_offset": 933358720,
+  "telegram_offset": 933358721,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
       "preset": "scalping",
       "signal_id": "09c1727b-4450-4286-a382-3593065a8544",
       "direction": "BUY",
-      "entry": 3781.36,
+      "entry": 3781.62,
       "tp": 3832.0,
       "sl": 3730.0,
       "lot": 0.05,
@@ -28,7 +28,7 @@
       "anciennes_alertes": {},
       "derniere_alerte": null,
       "heure_ouverture": "2026-12-10T11:47:56.804487",
-      "pe_signal": null
+      "pe_signal": 3781.36
     },
     "XAU_B": {
       "etat": "LIBRE",
@@ -237,7 +237,7 @@
       "sid": "09c1727b-4450-4286-a382-3593065a8544",
       "slot": {
         "direction": "BUY",
-        "entry": 3781.36,
+        "entry": 3781.62,
         "sl": 3730.0,
         "tp": 3832.0,
         "lot": 0.05,
@@ -245,7 +245,7 @@
         "preset": "scalping",
         "signal_id": "09c1727b-4450-4286-a382-3593065a8544"
       },
-      "essais": 1
+      "essais": 2
     }
   ],
   "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade (choisis le slot)\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI (choisis le slot, puis envoie le prix)\"], [\"sortie\", \"J'ai fermé sur MT5 (choisis le slot, puis envoie le prix de sortie)\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
