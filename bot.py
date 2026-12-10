@@ -1651,7 +1651,20 @@ async def journal_ouvrir(page: Page, item: dict) -> bool:
             await page.wait_for_load_state("networkidle", timeout=15_000)    # le bouton réagit seulement une fois la page chargée
         except Exception:
             pass
-        await page.wait_for_timeout(2500)
+        await page.wait_for_timeout(1500)
+        # on attend le bouton OU la mention « In my journal » (signal déjà dans le journal : plus de bouton)
+        try:
+            await page.wait_for_function(
+                "() => /I took this trade|In my journal/i.test(document.body.innerText)", timeout=20_000)
+        except Exception:
+            pass
+        corps = await page.inner_text("body")
+        if re.search(r"In my journal", corps, re.I) and not re.search(r"I took this trade", corps, re.I):
+            log.info(f"   ℹ️ {cle} : le signal est déjà dans le journal Prysm")
+            return True
+        if not re.search(r"I took this trade", corps, re.I):
+            log.warning(f"   ⚠️ {cle} : bouton « I took this trade » introuvable - ligne créée via « Log trade » (sans lien Prysm)")
+            return await ajouter_au_journal(page, cle, slot, None)
         bouton = page.get_by_role("button", name=re.compile(r"I took this trade", re.I)).first
         champs = page.locator("input[type=text]")
         for _essai in range(4):
@@ -1668,13 +1681,18 @@ async def journal_ouvrir(page: Page, item: dict) -> bool:
         await champs.nth(0).fill(str(slot["entry"]))
         await champs.nth(1).fill(str(round(taille, 2)))
         await page.get_by_role("button", name=re.compile(r"add to journal", re.I)).first.click(timeout=8_000)
-        await page.wait_for_timeout(2000)
-        lignes = await lire_lignes_journal(page)
-        return any(l["sid"] == sid for l in lignes)
+        for _verif in range(3):                 # la ligne peut mettre quelques secondes à apparaître
+            await page.wait_for_timeout(2500)
+            lignes = await lire_lignes_journal(page)
+            if any(l["sid"] == sid for l in lignes):
+                return True
+        return False
     except Exception as e:
         log.warning(f"   ⚠️ Journal : création de la ligne {cle} impossible ({e})")
         try:
-            apercu = (await page.inner_text("body"))[:400].replace("\n", " | ")
+            corps = await page.inner_text("body")
+            i = corps.find("Back")
+            apercu = corps[i if i >= 0 else 0:][:500].replace("\n", " | ")
             log.warning(f"   ↳ page vue par le bot : {page.url} - {apercu}")
         except Exception:
             pass
