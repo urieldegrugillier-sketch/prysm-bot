@@ -31,20 +31,21 @@
       "pe_signal": 3781.36
     },
     "XAU_B": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "intraday",
+      "signal_id": "7476577b-3c06-426b-9082-cec096040b91",
+      "direction": "SELL",
+      "entry": 3785.88,
+      "tp": 3675.0,
+      "sl": 3876.0,
+      "lot": 0.03,
+      "heure": "2026-12-10T12:32:08.839992",
+      "message_id": 447,
       "signaux_connus": [
         "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
         "42d73a90-d849-44da-83e3-b8b3da70402f",
-        "09844c66-f8fa-421b-9056-68a4a797be8e"
+        "09844c66-f8fa-421b-9056-68a4a797be8e",
+        "7476577b-3c06-426b-9082-cec096040b91"
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
