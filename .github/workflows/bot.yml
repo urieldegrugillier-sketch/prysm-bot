@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # épinglé : ubuntu-latest est passé à 26.04 où l'install-deps de Playwright échoue
     timeout-minutes: 10
 
     env:
