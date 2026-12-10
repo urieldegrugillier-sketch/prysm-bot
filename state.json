@@ -2,16 +2,16 @@
   "telegram_offset": 933358725,
   "slots": {
     "XAU_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "09c1727b-4450-4286-a382-3593065a8544",
-      "direction": "BUY",
-      "entry": 3781.62,
-      "tp": 3832.0,
-      "sl": 3730.0,
-      "lot": 0.05,
-      "heure": "2026-12-10T11:47:15.617609",
-      "message_id": 439,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -27,8 +27,8 @@
       "expire_notifie": true,
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-10T11:47:56.804487",
-      "pe_signal": 3781.36
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "XAU_B": {
       "etat": "OUVERT",
@@ -217,11 +217,36 @@
       "journal": true,
       "sid": "ccd3ce51-d57e-4881-8b47-be2ce02bea98",
       "direction": "SELL"
+    },
+    "XAU_A": {
+      "slot": {
+        "etat": "OUVERT",
+        "preset": "scalping",
+        "signal_id": "09c1727b-4450-4286-a382-3593065a8544",
+        "direction": "BUY",
+        "entry": 3781.62,
+        "tp": 3832.0,
+        "sl": 3730.0,
+        "lot": 0.05,
+        "heure": "2026-12-10T11:47:15.617609",
+        "message_id": 439,
+        "expire_notifie": true,
+        "derniere_alerte": null,
+        "heure_ouverture": "2026-12-10T11:47:56.804487",
+        "pe_signal": 3781.36
+      },
+      "message_id": 452,
+      "entry": 3781.62,
+      "exit": null,
+      "journal": true,
+      "sid": "09c1727b-4450-4286-a382-3593065a8544",
+      "direction": "BUY"
     }
   },
   "pauses": {
     "BTC_A": "2026-12-06T13:32:44.175859",
-    "BTC_B": "2026-12-09T14:32:49.054971"
+    "BTC_B": "2026-12-09T14:32:49.054971",
+    "XAU_A": "2026-12-10T14:17:02.505046"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
