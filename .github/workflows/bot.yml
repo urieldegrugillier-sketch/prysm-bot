@@ -52,13 +52,17 @@ jobs:
       - name: Installer les dépendances Python
         run: pip install playwright httpx
 
+      - name: Version de Playwright
+        id: pwv
+        run: echo "version=$(pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
+
       - name: Cache navigateur Playwright
         if: inputs.mode != 'clics'
         id: cache-playwright
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}
+          key: playwright-chromium-${{ runner.os }}-${{ steps.pwv.outputs.version }}
 
       - name: Installer Playwright Chromium (premier lancement)
         if: inputs.mode != 'clics' && steps.cache-playwright.outputs.cache-hit != 'true'
@@ -66,7 +70,9 @@ jobs:
 
       - name: Installer les dépendances système Playwright (depuis cache)
         if: inputs.mode != 'clics' && steps.cache-playwright.outputs.cache-hit == 'true'
-        run: playwright install-deps chromium
+        run: |
+          playwright install-deps chromium
+          playwright install chromium
 
       - name: Lancer le bot
         run: python bot.py
