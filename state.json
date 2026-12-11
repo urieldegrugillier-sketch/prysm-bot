@@ -261,16 +261,7 @@
     "09c1727b-4450-4286-a382-3593065a8544"
   ],
   "journal_a_cloturer": [],
-  "journal_pe": [
-    {
-      "cle": "XAU_B",
-      "sid": "214782e9-c89e-4b84-91be-6d43376a6614",
-      "direction": "SELL",
-      "ancien": 3714.09,
-      "entry": 3725.6,
-      "essais": 1
-    }
-  ],
+  "journal_pe": [],
   "journal_a_ouvrir": [],
   "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade (choisis le slot)\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI (choisis le slot, puis envoie le prix)\"], [\"sortie\", \"J'ai fermé sur MT5 (choisis le slot, puis envoie le prix de sortie)\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
 }
