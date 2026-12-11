@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358731,
+  "telegram_offset": 933358734,
   "slots": {
     "XAU_A": {
       "etat": "LIBRE",
@@ -245,11 +245,7 @@
       "direction": "SELL"
     }
   },
-  "pauses": {
-    "BTC_A": "2026-12-11T08:16:36.186394",
-    "BTC_B": "2026-12-11T09:16:43.845549",
-    "XAU_B": "2026-12-11T09:16:28.317369"
-  },
+  "pauses": {},
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
