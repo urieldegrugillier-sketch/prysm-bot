@@ -2,16 +2,16 @@
   "telegram_offset": 933358743,
   "slots": {
     "XAU_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "530855b0-1519-4ae9-9b18-a194bb6aab5f",
-      "direction": "SELL",
-      "entry": 3725.7,
-      "tp": 3688.0,
-      "sl": 3771.0,
-      "lot": 0.06,
-      "heure": "2026-12-11T09:17:21.318125",
-      "message_id": 485,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -28,8 +28,8 @@
       "expire_notifie": true,
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-11T09:44:37.833030",
-      "pe_signal": 3729.12
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "XAU_B": {
       "etat": "OUVERT",
@@ -247,9 +247,36 @@
       "sid": "7476577b-3c06-426b-9082-cec096040b91",
       "prysm_id": "7476577b-3c06-426b-9082-cec096040b91",
       "direction": "SELL"
+    },
+    "XAU_A": {
+      "slot": {
+        "etat": "OUVERT",
+        "preset": "scalping",
+        "signal_id": "530855b0-1519-4ae9-9b18-a194bb6aab5f",
+        "direction": "SELL",
+        "entry": 3725.7,
+        "tp": 3688.0,
+        "sl": 3771.0,
+        "lot": 0.06,
+        "heure": "2026-12-11T09:17:21.318125",
+        "message_id": 485,
+        "expire_notifie": true,
+        "derniere_alerte": null,
+        "heure_ouverture": "2026-12-11T09:44:37.833030",
+        "pe_signal": 3729.12
+      },
+      "message_id": 494,
+      "entry": 3725.7,
+      "exit": 3688.0,
+      "journal": true,
+      "sid": "530855b0-1519-4ae9-9b18-a194bb6aab5f",
+      "prysm_id": "530855b0-1519-4ae9-9b18-a194bb6aab5f",
+      "direction": "SELL"
     }
   },
-  "pauses": {},
+  "pauses": {
+    "XAU_A": "2026-12-11T15:46:37.983627"
+  },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
