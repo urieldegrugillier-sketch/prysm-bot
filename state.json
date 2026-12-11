@@ -1,8 +1,8 @@
 {
-  "telegram_offset": 933358739,
+  "telegram_offset": 933358741,
   "slots": {
     "XAU_A": {
-      "etat": "ALERTÉ",
+      "etat": "OUVERT",
       "preset": "scalping",
       "signal_id": "530855b0-1519-4ae9-9b18-a194bb6aab5f",
       "direction": "SELL",
@@ -28,11 +28,11 @@
       "expire_notifie": true,
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": null,
+      "heure_ouverture": "2026-12-11T09:44:37.833030",
       "pe_signal": null
     },
     "XAU_B": {
-      "etat": "ALERTÉ",
+      "etat": "OUVERT",
       "preset": "intraday",
       "signal_id": "214782e9-c89e-4b84-91be-6d43376a6614",
       "direction": "SELL",
@@ -51,7 +51,7 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": null,
+      "heure_ouverture": "2026-12-11T09:44:37.282349",
       "pe_signal": null
     },
     "XAU_C": {
