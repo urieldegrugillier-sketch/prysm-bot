@@ -64,14 +64,22 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ steps.pwv.outputs.version }}
 
+      - name: Désactiver le dépôt apt Microsoft (403 intermittent qui fait planter install-deps)
+        if: inputs.mode != 'clics'
+        run: |
+          sudo grep -rl "packages.microsoft.com" /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
+          echo "dépôts apt restants :"; ls /etc/apt/sources.list.d/ || true
+
       - name: Installer Playwright Chromium (premier lancement)
         if: inputs.mode != 'clics' && steps.cache-playwright.outputs.cache-hit != 'true'
-        run: playwright install --with-deps chromium
+        run: |
+          for i in 1 2 3; do playwright install --with-deps chromium && break; echo "tentative $i échouée"; sleep 10; done
+          playwright install chromium
 
       - name: Installer les dépendances système Playwright (depuis cache)
         if: inputs.mode != 'clics' && steps.cache-playwright.outputs.cache-hit == 'true'
         run: |
-          playwright install-deps chromium
+          for i in 1 2 3; do playwright install-deps chromium && break; echo "tentative $i échouée"; sleep 10; done
           playwright install chromium
 
       - name: Lancer le bot
