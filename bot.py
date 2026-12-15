@@ -301,6 +301,13 @@ async def tg_post(methode: str, payload: dict) -> dict:
 # TELEGRAM — traitement des updates
 # ============================================================
 
+def clavier_fermeture(cle: str) -> dict:
+    """Boutons sous un message de fermeture auto (TP/SL détecté) : Annuler + reprendre sans attendre."""
+    return {"inline_keyboard": [[
+        {"text": "Annuler", "callback_data": f"annule_auto:{cle}"},
+        {"text": "⏩ Pas d'attente", "callback_data": f"pause0:{cle}"}]]}
+
+
 async def _maj_bouton_ferme(chat_id, msg_id, cle: str) -> None:
     """Remplace OUI/NON par le bouton 🔒 Fermé."""
     try:
@@ -781,6 +788,22 @@ async def traiter_updates_telegram(etat: dict) -> None:
             etat["fermetures_auto"].pop(cle, None)
             log.info(f"↩️ Fermeture automatique annulée : {cle} → OUVERT")
             await _maj_bouton("↩️ Annulé - slot réoccupé")
+
+        elif data.startswith("pause0:"):
+            cle = data[len("pause0:"):]
+            f = (etat.get("fermetures_auto") or {}).get(cle)
+            (etat.get("pauses") or {}).pop(cle, None)
+            log.info(f"⏩ Pause supprimée sur {cle} (bouton « Pas d'attente »)")
+            try:
+                rangee = [{"text": "✅ Pause supprimée", "callback_data": "noop"}]
+                if f and f.get("message_id") == msg_id:
+                    rangee.insert(0, {"text": "Annuler", "callback_data": f"annule_auto:{cle}"})
+                await tg_post("editMessageReplyMarkup", {
+                    "chat_id": chat_id, "message_id": msg_id,
+                    "reply_markup": {"inline_keyboard": [rangee]},
+                })
+            except Exception as e:
+                log.warning(f"⚠️ Impossible de modifier le message : {e}")
 
         elif data.startswith("ferme:"):
             cle  = data[6:]
@@ -1601,7 +1624,7 @@ async def fermer_via_journal(page: Page, etat: dict, expires: set) -> None:
             try:
                 res = await tg_post("sendMessage", {
                     "chat_id": TELEGRAM_CHAT, "text": texte,
-                    "reply_markup": {"inline_keyboard": [[{"text": "Annuler", "callback_data": f"annule_auto:{cle}"}]]},
+                    "reply_markup": clavier_fermeture(cle),
                 })
                 mid = res["result"]["message_id"]
             except Exception as e:
@@ -1814,8 +1837,7 @@ async def verifier_fermetures(page: Page, etat: dict) -> None:
         try:
             res = await tg_post("sendMessage", {
                 "chat_id": TELEGRAM_CHAT, "text": texte,
-                "reply_markup": {"inline_keyboard": [[
-                    {"text": "Annuler", "callback_data": f"annule_auto:{cle}"}]]},
+                "reply_markup": clavier_fermeture(cle),
             })
             mid = res["result"]["message_id"]
         except Exception as e:
