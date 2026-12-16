@@ -2,16 +2,16 @@
   "telegram_offset": 933358774,
   "slots": {
     "XAU_A": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "scalping",
+      "signal_id": "4e12e11d-c50a-46b7-8bf4-5f7c510eb5b0",
+      "direction": "SELL",
+      "entry": 3678.11,
+      "tp": 3650.0,
+      "sl": 3707.0,
+      "lot": 0.09,
+      "heure": "2026-12-16T07:17:03.509443",
+      "message_id": 571,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -29,7 +29,8 @@
         "6e294d2b-b00e-4cc9-b1c8-236522aec467",
         "e9de90ab-4e93-4803-a617-0096fa007069",
         "fa894fa3-ab68-427e-8bd9-d4c55822bdd1",
-        "eebeafc9-867b-4609-8300-7f0dd7fec871"
+        "eebeafc9-867b-4609-8300-7f0dd7fec871",
+        "4e12e11d-c50a-46b7-8bf4-5f7c510eb5b0"
       ],
       "expire_notifie": true,
       "anciennes_alertes": {},
@@ -80,16 +81,16 @@
       "derniere_alerte": null
     },
     "BTC_A": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "scalping",
+      "signal_id": "e601cba5-2161-4483-b53c-e0b7d8d3f3df",
+      "direction": "SELL",
+      "entry": 43913.19,
+      "tp": 42955.0,
+      "sl": 44875.0,
+      "lot": 0.28,
+      "heure": "2026-12-16T07:17:21.992192",
+      "message_id": 572,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -109,7 +110,8 @@
         "7e9d8483-638d-4997-a4ad-8f7c488650dc",
         "f9f03db6-f2de-4fd7-87ec-28e78e9a4ff8",
         "d7ca19bb-3f05-48c7-bf15-c762d8f2c9c8",
-        "42606ff8-75d3-4827-b113-7be28f9c1954"
+        "42606ff8-75d3-4827-b113-7be28f9c1954",
+        "e601cba5-2161-4483-b53c-e0b7d8d3f3df"
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
