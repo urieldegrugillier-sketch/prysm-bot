@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358778,
+  "telegram_offset": 933358780,
   "slots": {
     "XAU_A": {
       "etat": "LIBRE",
@@ -39,16 +39,16 @@
       "pe_signal": null
     },
     "XAU_B": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "OUVERT",
+      "preset": "intraday",
+      "signal_id": "214782e9-c89e-4b84-91be-6d43376a6614",
+      "direction": "SELL",
+      "entry": 3725.6,
+      "tp": 3572.0,
+      "sl": 3829.0,
+      "lot": 0.02,
+      "heure": "2026-12-11T08:46:50.927756",
+      "message_id": 484,
       "signaux_connus": [
         "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
         "42d73a90-d849-44da-83e3-b8b3da70402f",
@@ -58,8 +58,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": null,
-      "pe_signal": null
+      "heure_ouverture": "2026-12-11T09:44:37.282349",
+      "pe_signal": 3714.09
     },
     "XAU_C": {
       "etat": "OUVERT",
@@ -237,29 +237,6 @@
       "prysm_id": "f6b3fb12-daa5-48cb-850e-e32ed2820ac8",
       "direction": "SELL"
     },
-    "XAU_B": {
-      "slot": {
-        "etat": "OUVERT",
-        "preset": "intraday",
-        "signal_id": "214782e9-c89e-4b84-91be-6d43376a6614",
-        "direction": "SELL",
-        "entry": 3725.6,
-        "tp": 3572.0,
-        "sl": 3829.0,
-        "lot": 0.02,
-        "heure": "2026-12-11T08:46:50.927756",
-        "message_id": 484,
-        "derniere_alerte": null,
-        "heure_ouverture": "2026-12-11T09:44:37.282349",
-        "pe_signal": 3714.09
-      },
-      "message_id": 581,
-      "entry": 3725.6,
-      "exit": null,
-      "journal": true,
-      "sid": "214782e9-c89e-4b84-91be-6d43376a6614",
-      "direction": "SELL"
-    },
     "XAU_A": {
       "slot": {
         "etat": "OUVERT",
@@ -287,9 +264,7 @@
     }
   },
   "pauses": {
-    "BTC_B": "2026-12-15T08:32:16.949257",
-    "XAU_B": "2026-12-16T10:31:58.580003",
-    "XAU_A": "2026-12-16T10:16:32.218223"
+    "BTC_B": "2026-12-15T08:32:16.949257"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
@@ -301,7 +276,8 @@
     "190b02e4-5ac8-45c0-86d0-101af8b7d356",
     "09c1727b-4450-4286-a382-3593065a8544",
     "9f3c6923-c8b5-4370-b1bb-0e025dc5dabd",
-    "124c4e2a-8e3f-4971-ad76-7b0254410356"
+    "124c4e2a-8e3f-4971-ad76-7b0254410356",
+    "214782e9-c89e-4b84-91be-6d43376a6614"
   ],
   "journal_a_cloturer": [],
   "journal_pe": [],
