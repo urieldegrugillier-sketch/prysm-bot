@@ -39,16 +39,16 @@
       "pe_signal": 3678.11
     },
     "XAU_B": {
-      "etat": "OUVERT",
-      "preset": "intraday",
-      "signal_id": "214782e9-c89e-4b84-91be-6d43376a6614",
-      "direction": "SELL",
-      "entry": 3725.6,
-      "tp": 3572.0,
-      "sl": 3829.0,
-      "lot": 0.02,
-      "heure": "2026-12-11T08:46:50.927756",
-      "message_id": 484,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
         "42d73a90-d849-44da-83e3-b8b3da70402f",
@@ -58,8 +58,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-11T09:44:37.282349",
-      "pe_signal": 3714.09
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "XAU_C": {
       "etat": "OUVERT",
@@ -241,24 +241,23 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "intraday",
-        "signal_id": "7476577b-3c06-426b-9082-cec096040b91",
+        "signal_id": "214782e9-c89e-4b84-91be-6d43376a6614",
         "direction": "SELL",
-        "entry": 3781.7,
-        "tp": 3675.0,
-        "sl": 3876.0,
-        "lot": 0.03,
-        "heure": "2026-12-10T12:32:08.839992",
-        "message_id": 447,
+        "entry": 3725.6,
+        "tp": 3572.0,
+        "sl": 3829.0,
+        "lot": 0.02,
+        "heure": "2026-12-11T08:46:50.927756",
+        "message_id": 484,
         "derniere_alerte": null,
-        "heure_ouverture": "2026-12-10T12:44:31.117478",
-        "pe_signal": 3785.88
+        "heure_ouverture": "2026-12-11T09:44:37.282349",
+        "pe_signal": 3714.09
       },
-      "message_id": 457,
-      "entry": 3781.7,
-      "exit": 3675.0,
+      "message_id": 581,
+      "entry": 3725.6,
+      "exit": null,
       "journal": true,
-      "sid": "7476577b-3c06-426b-9082-cec096040b91",
-      "prysm_id": "7476577b-3c06-426b-9082-cec096040b91",
+      "sid": "214782e9-c89e-4b84-91be-6d43376a6614",
       "direction": "SELL"
     },
     "XAU_A": {
@@ -288,7 +287,8 @@
     }
   },
   "pauses": {
-    "BTC_B": "2026-12-15T08:32:16.949257"
+    "BTC_B": "2026-12-15T08:32:16.949257",
+    "XAU_B": "2026-12-16T10:31:58.580003"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
