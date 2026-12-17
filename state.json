@@ -2,16 +2,16 @@
   "telegram_offset": 933358791,
   "slots": {
     "XAU_A": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "scalping",
+      "signal_id": "b18369da-ddc9-46cf-9bca-eeb66ce97807",
+      "direction": "SELL",
+      "entry": 3673.13,
+      "tp": 3650.0,
+      "sl": 3697.0,
+      "lot": 0.11,
+      "heure": "2026-12-17T11:17:20.913458",
+      "message_id": 604,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -31,7 +31,8 @@
         "fa894fa3-ab68-427e-8bd9-d4c55822bdd1",
         "eebeafc9-867b-4609-8300-7f0dd7fec871",
         "4e12e11d-c50a-46b7-8bf4-5f7c510eb5b0",
-        "28144fdb-66de-4a37-b1ea-938fd42def8a"
+        "28144fdb-66de-4a37-b1ea-938fd42def8a",
+        "b18369da-ddc9-46cf-9bca-eeb66ce97807"
       ],
       "expire_notifie": true,
       "anciennes_alertes": {},
