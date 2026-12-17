@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358798,
+  "telegram_offset": 933358799,
   "slots": {
     "XAU_A": {
       "etat": "LIBRE",
@@ -267,9 +267,7 @@
       "direction": "SELL"
     }
   },
-  "pauses": {
-    "XAU_A": "2026-12-17T18:16:29.366002"
-  },
+  "pauses": {},
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
