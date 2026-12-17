@@ -942,7 +942,11 @@ async def est_connecte(page: Page) -> bool:
         if await sign_in.count() > 0 and await sign_in.first.is_visible(timeout=2000):
             return False
         btn = page.locator("button", has_text=re.compile(r"request signal", re.I))
-        return await btn.count() > 0
+        if await btn.count() > 0:
+            return True
+        # Le bouton « Request signal » peut s'afficher en retard : le bouton « Log out » prouve aussi la connexion
+        deco = page.locator("button", has_text=re.compile(r"^\s*log\s*out\s*$", re.I))
+        return await deco.count() > 0
     except Exception:
         return False
 
@@ -979,7 +983,7 @@ async def se_connecter(page: Page) -> bool:
                 log.info("✅ Connexion réussie")
                 return True
 
-        log.error("❌ Connexion échouée (bouton 'Request signal' introuvable après login)")
+        log.error("❌ Connexion échouée (ni 'Request signal' ni 'Log out' trouvés après login)")
         try:
             log.error(f"   URL : {page.url}")
             texte = (await page.inner_text("body")).replace("\n", " | ")
