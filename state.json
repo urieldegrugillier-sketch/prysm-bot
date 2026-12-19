@@ -2,16 +2,16 @@
   "telegram_offset": 933358806,
   "slots": {
     "XAU_A": {
-      "etat": "ALERTÉ",
-      "preset": "scalping",
-      "signal_id": "504640af-284c-4b3f-9d3f-752974462dd7",
-      "direction": "SELL",
-      "entry": 3653.71,
-      "tp": 3629.0,
-      "sl": 3680.0,
-      "lot": 0.1,
-      "heure": "2026-12-18T20:02:33.627776",
-      "message_id": 638,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -275,7 +275,7 @@
     }
   },
   "pauses": {
-    "XAU_A": "2026-12-18T20:01:28.354082",
+    "XAU_A": "2026-12-19T07:31:36.072980",
     "BTC_A": "2026-12-18T17:01:39.354568"
   },
   "journal_a_rouvrir": [],
