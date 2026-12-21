@@ -1,17 +1,17 @@
 {
-  "telegram_offset": 933358819,
+  "telegram_offset": 933358820,
   "slots": {
     "XAU_A": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "OUVERT",
+      "preset": "scalping",
+      "signal_id": "ee3f6ffc-9f11-4ed8-a891-483c19c91716",
+      "direction": "SELL",
+      "entry": 3651.83,
+      "tp": 3624.0,
+      "sl": 3686.0,
+      "lot": 0.09,
+      "heure": "2026-12-21T07:02:50.835882",
+      "message_id": 653,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -43,8 +43,8 @@
       "expire_notifie": true,
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": null,
-      "pe_signal": null
+      "heure_ouverture": "2026-12-21T07:43:26.164521",
+      "pe_signal": 3654.54
     },
     "XAU_B": {
       "etat": "OUVERT",
@@ -251,36 +251,9 @@
       "sid": "2016c041-5ba8-4167-a5ec-04459e73095e",
       "prysm_id": "2016c041-5ba8-4167-a5ec-04459e73095e",
       "direction": "SELL"
-    },
-    "XAU_A": {
-      "slot": {
-        "etat": "OUVERT",
-        "preset": "scalping",
-        "signal_id": "ee3f6ffc-9f11-4ed8-a891-483c19c91716",
-        "direction": "SELL",
-        "entry": 3651.83,
-        "tp": 3624.0,
-        "sl": 3686.0,
-        "lot": 0.09,
-        "heure": "2026-12-21T07:02:50.835882",
-        "message_id": 653,
-        "expire_notifie": true,
-        "derniere_alerte": null,
-        "heure_ouverture": "2026-12-21T07:43:26.164521",
-        "pe_signal": 3654.54
-      },
-      "message_id": 669,
-      "entry": 3651.83,
-      "exit": 3624.0,
-      "journal": true,
-      "sid": "ee3f6ffc-9f11-4ed8-a891-483c19c91716",
-      "prysm_id": "ee3f6ffc-9f11-4ed8-a891-483c19c91716",
-      "direction": "SELL"
     }
   },
-  "pauses": {
-    "XAU_A": "2026-12-21T14:32:12.168758"
-  },
+  "pauses": {},
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
@@ -292,7 +265,8 @@
     "09c1727b-4450-4286-a382-3593065a8544",
     "9f3c6923-c8b5-4370-b1bb-0e025dc5dabd",
     "124c4e2a-8e3f-4971-ad76-7b0254410356",
-    "214782e9-c89e-4b84-91be-6d43376a6614"
+    "214782e9-c89e-4b84-91be-6d43376a6614",
+    "ee3f6ffc-9f11-4ed8-a891-483c19c91716"
   ],
   "journal_a_cloturer": [],
   "journal_pe": [],
