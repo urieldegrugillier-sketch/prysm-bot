@@ -2,16 +2,16 @@
   "telegram_offset": 933358811,
   "slots": {
     "XAU_A": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "ALERTÉ",
+      "preset": "scalping",
+      "signal_id": "ee3f6ffc-9f11-4ed8-a891-483c19c91716",
+      "direction": "SELL",
+      "entry": 3654.54,
+      "tp": 3624.0,
+      "sl": 3686.0,
+      "lot": 0.09,
+      "heure": "2026-12-21T07:02:50.835882",
+      "message_id": 653,
       "signaux_connus": [
         "ceac2ba9-70c3-40a5-8f8e-4f67f7093ef9",
         "c955d78e-5fb6-45ac-bd76-6cb54b838ab7",
@@ -37,7 +37,8 @@
         "6268f939-82ac-410b-9616-4a6f3cb01773",
         "14aa0748-b23e-4ed6-8980-9fc870884111",
         "d755009e-2b70-4574-919d-1c0ea51c9b7f",
-        "504640af-284c-4b3f-9d3f-752974462dd7"
+        "504640af-284c-4b3f-9d3f-752974462dd7",
+        "ee3f6ffc-9f11-4ed8-a891-483c19c91716"
       ],
       "expire_notifie": true,
       "anciennes_alertes": {},
@@ -88,16 +89,16 @@
       "derniere_alerte": null
     },
     "BTC_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "ca4246a6-7cc8-4772-aeed-73ea89d3a3d3",
-      "direction": "BUY",
-      "entry": 46753.36,
-      "tp": 47450.0,
-      "sl": 46110.0,
-      "lot": 0.4,
-      "heure": "2026-12-20T17:02:21.067987",
-      "message_id": 647,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -126,8 +127,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-20T17:37:24.078944",
-      "pe_signal": 46783.25
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "BTC_B": {
       "etat": "OUVERT",
@@ -183,24 +184,24 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "scalping",
-        "signal_id": "d926fab5-ade7-40a3-b4a2-abff0f1da409",
+        "signal_id": "ca4246a6-7cc8-4772-aeed-73ea89d3a3d3",
         "direction": "BUY",
-        "entry": 47200.21,
-        "tp": 47750.0,
-        "sl": 46615.0,
-        "lot": 0.47,
-        "heure": "2026-12-20T13:32:02.477790",
-        "message_id": 641,
+        "entry": 46753.36,
+        "tp": 47450.0,
+        "sl": 46110.0,
+        "lot": 0.4,
+        "heure": "2026-12-20T17:02:21.067987",
+        "message_id": 647,
         "derniere_alerte": null,
-        "heure_ouverture": "2026-12-20T13:32:26.600918",
-        "pe_signal": 47185.99
+        "heure_ouverture": "2026-12-20T17:37:24.078944",
+        "pe_signal": 46783.25
       },
-      "message_id": 646,
-      "entry": 47200.21,
-      "exit": 46615.0,
+      "message_id": 652,
+      "entry": 46753.36,
+      "exit": 46110.0,
       "journal": true,
-      "sid": "d926fab5-ade7-40a3-b4a2-abff0f1da409",
-      "prysm_id": "d926fab5-ade7-40a3-b4a2-abff0f1da409",
+      "sid": "ca4246a6-7cc8-4772-aeed-73ea89d3a3d3",
+      "prysm_id": "ca4246a6-7cc8-4772-aeed-73ea89d3a3d3",
       "direction": "BUY"
     },
     "XAU_C": {
@@ -277,7 +278,8 @@
     }
   },
   "pauses": {
-    "XAU_A": "2026-12-19T07:31:36.072980"
+    "XAU_A": "2026-12-19T07:31:36.072980",
+    "BTC_A": "2026-12-21T07:32:15.164517"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
