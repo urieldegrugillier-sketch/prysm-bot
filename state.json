@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358815,
+  "telegram_offset": 933358816,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -93,7 +93,7 @@
       "preset": "scalping",
       "signal_id": "543760a6-8386-4eb1-a140-34b3db85468c",
       "direction": "SELL",
-      "entry": 45949.1,
+      "entry": 45936.15,
       "tp": 45160.0,
       "sl": 46740.0,
       "lot": 0.34,
@@ -129,7 +129,7 @@
       "anciennes_alertes": {},
       "derniere_alerte": null,
       "heure_ouverture": "2026-12-21T07:48:24.161045",
-      "pe_signal": null
+      "pe_signal": 45949.1
     },
     "BTC_B": {
       "etat": "OUVERT",
