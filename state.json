@@ -143,16 +143,16 @@
       "pe_signal": null
     },
     "BTC_B": {
-      "etat": "OUVERT",
-      "preset": "intraday",
-      "signal_id": "2428501c-78b8-47c5-9b28-bae19f9df62e",
-      "direction": "SELL",
-      "entry": 46261.16,
-      "tp": 43840.0,
-      "sl": 48750.0,
-      "lot": 0.12,
-      "heure": "2026-12-23T14:47:22.268041",
-      "message_id": 719,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "3612eb57-ae92-4178-bd59-6e82e6a796eb",
         "00da6d8a-b81d-48c3-b794-6c41ccfa34d3",
@@ -168,9 +168,9 @@
         "2428501c-78b8-47c5-9b28-bae19f9df62e"
       ],
       "anciennes_alertes": {},
-      "heure_ouverture": "2026-12-23T15:25:46.996953",
+      "heure_ouverture": null,
       "derniere_alerte": null,
-      "pe_signal": 46564.64
+      "pe_signal": null
     },
     "BTC_C": {
       "etat": "OUVERT",
@@ -288,9 +288,35 @@
       "sid": "d9f13e69-cdfa-4944-a0d8-8bb0343e9e43",
       "prysm_id": "d9f13e69-cdfa-4944-a0d8-8bb0343e9e43",
       "direction": "SELL"
+    },
+    "BTC_B": {
+      "slot": {
+        "etat": "OUVERT",
+        "preset": "intraday",
+        "signal_id": "2428501c-78b8-47c5-9b28-bae19f9df62e",
+        "direction": "SELL",
+        "entry": 46261.16,
+        "tp": 43840.0,
+        "sl": 48750.0,
+        "lot": 0.12,
+        "heure": "2026-12-23T14:47:22.268041",
+        "message_id": 719,
+        "heure_ouverture": "2026-12-23T15:25:46.996953",
+        "derniere_alerte": null,
+        "pe_signal": 46564.64
+      },
+      "message_id": 749,
+      "entry": 46261.16,
+      "exit": 48750.0,
+      "journal": true,
+      "sid": "2428501c-78b8-47c5-9b28-bae19f9df62e",
+      "prysm_id": "2428501c-78b8-47c5-9b28-bae19f9df62e",
+      "direction": "SELL"
     }
   },
-  "pauses": {},
+  "pauses": {
+    "BTC_B": "2026-12-24T16:32:11.015550"
+  },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
@@ -307,16 +333,7 @@
     "e31789a3-9a9a-4cbd-8ef1-17172cd11729"
   ],
   "journal_a_cloturer": [],
-  "journal_pe": [
-    {
-      "cle": "XAU_A",
-      "sid": "d32b0258-535b-4d5d-977e-b86927c7a721",
-      "direction": "SELL",
-      "ancien": 3634.41,
-      "entry": 3637.69,
-      "essais": 1
-    }
-  ],
+  "journal_pe": [],
   "journal_a_ouvrir": [],
   "menu_commandes": "[[\"etat\", \"Voir mes 6 slots et les pauses\"], [\"trade\", \"Détails d'un trade (choisis le slot)\"], [\"entree\", \"Mon vrai prix d'entrée après un OUI (choisis le slot, puis envoie le prix)\"], [\"sortie\", \"J'ai fermé sur MT5 (choisis le slot, puis envoie le prix de sortie)\"], [\"pris\", \"J'ai pris un trade hors alerte : /pris XAU_A SELL 0.04 PE SL TP\"], [\"reprendre\", \"Annuler toutes les pauses\"], [\"test\", \"Envoyer 2 alertes d'exemple\"], [\"aide\", \"Liste des commandes\"]]"
 }
