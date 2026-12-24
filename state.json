@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358854,
+  "telegram_offset": 933358855,
   "slots": {
     "XAU_A": {
       "etat": "LIBRE",
@@ -57,7 +57,7 @@
       "preset": "intraday",
       "signal_id": "a59251bd-c51f-4aba-af0e-97d9583ea96e",
       "direction": "SELL",
-      "entry": 3651.56,
+      "entry": 3656.23,
       "tp": 3587.0,
       "sl": 3704.0,
       "lot": 0.05,
@@ -75,7 +75,7 @@
       "anciennes_alertes": {},
       "derniere_alerte": null,
       "heure_ouverture": "2026-12-24T07:58:16.618866",
-      "pe_signal": null
+      "pe_signal": 3651.56
     },
     "XAU_C": {
       "etat": "OUVERT",
