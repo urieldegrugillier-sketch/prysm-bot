@@ -211,6 +211,7 @@ AIDE_COMMANDES = (
     "✅ J'ai dit OUI mais mon prix d'entrée est différent :\n"
     "   /entree XAU_A 3636.05\n"
     "   (refusé si hors SL-TP ou à plus de 1 % du signal ; ajoute « force » pour imposer)\n"
+    "   ⚡ Plus rapide : réponds au message du signal avec /entree 3636.05 (pas besoin du slot)\n"
     "\n"
     "🔒 J'ai fermé un trade sur MT5 :\n"
     "   /sortie XAU_A 3599.5 (avec le prix de sortie, le journal Prysm est mis à jour)\n"
@@ -333,6 +334,19 @@ async def maj_menu_telegram(etat: dict) -> None:
         log.warning(f"⚠️ Menu Telegram non mis à jour : {e}")
 
 
+def cle_depuis_message(etat: dict, message_id) -> str | None:
+    """Retrouve le slot lié à un message Telegram du bot (alerte du signal), pour « répondre » à ce message."""
+    if not message_id:
+        return None
+    for cle, sl in etat.get("slots", {}).items():
+        if sl.get("message_id") == message_id:
+            return cle
+    for cle, sl in etat.get("slots", {}).items():
+        if str(message_id) in (sl.get("anciennes_alertes") or {}):
+            return cle
+    return None
+
+
 async def traiter_updates_telegram(etat: dict) -> None:
     """
     Récupère les callback_query Telegram et met à jour l'état des slots.
@@ -438,6 +452,21 @@ async def traiter_updates_telegram(etat: dict) -> None:
         if cbq or str(m.get("chat", {}).get("id")) != str(TELEGRAM_CHAT) or not txt:
             guides.append(u)
             continue
+        # --- Réponse à un message du bot : « /pe 3708.26 » (ou /entree, /sortie, /trade) sans taper le slot ---
+        rep_to = m.get("reply_to_message") or {}
+        if rep_to and txt.startswith("/"):
+            mots = txt.split()
+            c = _norm_cmd(mots[0])
+            reste = mots[1:]
+            est_prix = len(reste) == 1 and re.fullmatch(r"\d+(?:[.,]\d+)?", reste[0]) is not None
+            if c == "/ouvrir" and est_prix:
+                c = "/pe"                                  # « /pris 3708.26 » en réponse = prix d'entrée réel
+            if c in NOMS_CMD and (not reste or est_prix):
+                cle_r = cle_depuis_message(etat, rep_to.get("message_id"))
+                if cle_r:
+                    log.info(f"↩️ Réponse au message {rep_to.get('message_id')} → slot {cle_r} : {c} {' '.join(reste)}")
+                    guides.append({**u, "message": {**m, "text": " ".join([c, cle_r] + reste)}})
+                    continue
         att = etat.get("saisie_attendue")
         if att and txt.lower().strip(" /!.") in ("annuler", "annule", "stop", "cancel"):
             etat.pop("saisie_attendue", None)
