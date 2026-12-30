@@ -1,8 +1,8 @@
 {
-  "telegram_offset": 933358898,
+  "telegram_offset": 933358899,
   "slots": {
     "XAU_A": {
-      "etat": "ALERTÉ",
+      "etat": "OUVERT",
       "preset": "scalping",
       "signal_id": "cf317682-576a-49a5-b047-cd00f7e0cb31",
       "direction": "SELL",
@@ -56,7 +56,7 @@
       "expire_notifie": true,
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": null,
+      "heure_ouverture": "2026-12-30T19:05:07.073981",
       "pe_signal": null
     },
     "XAU_B": {
