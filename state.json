@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358887,
+  "telegram_offset": 933358890,
   "slots": {
     "XAU_A": {
       "etat": "LIBRE",
@@ -57,16 +57,16 @@
       "pe_signal": null
     },
     "XAU_B": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "OUVERT",
+      "preset": "intraday",
+      "signal_id": "375851c6-1463-46e3-b1b5-aec68fc69c32",
+      "direction": "SELL",
+      "entry": 3548.75,
+      "tp": 3498.0,
+      "sl": 3604.0,
+      "lot": 0.06,
+      "heure": "2026-12-30T08:47:21.404791",
+      "message_id": 801,
       "signaux_connus": [
         "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
         "42d73a90-d849-44da-83e3-b8b3da70402f",
@@ -80,8 +80,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": null,
-      "pe_signal": null
+      "heure_ouverture": "2026-12-30T09:54:17.445447",
+      "pe_signal": 3556.32
     },
     "XAU_C": {
       "etat": "OUVERT",
@@ -183,21 +183,21 @@
       "pe_signal": 48366.16
     },
     "BTC_C": {
-      "etat": "LIBRE",
-      "preset": null,
-      "signal_id": null,
-      "direction": null,
-      "entry": null,
-      "tp": null,
-      "sl": null,
-      "lot": null,
-      "heure": null,
-      "message_id": null,
+      "etat": "OUVERT",
+      "preset": "swing",
+      "signal_id": "07934bf4-becd-428f-8968-a787b4346c4c",
+      "direction": "SELL",
+      "entry": 49292.26,
+      "tp": 30385.0,
+      "sl": 56845.0,
+      "lot": 0.04,
+      "heure": "2026-12-09T12:46:42.919221",
+      "message_id": 419,
       "signaux_connus": [
         "07934bf4-becd-428f-8968-a787b4346c4c"
       ],
-      "heure_ouverture": null,
-      "pe_signal": null,
+      "heure_ouverture": "2026-12-09T12:47:16.847927",
+      "pe_signal": 49281.11,
       "anciennes_alertes": {},
       "derniere_alerte": null
     }
@@ -249,29 +249,6 @@
       "sid": "42d73a90-d849-44da-83e3-b8b3da70402f",
       "direction": "SELL"
     },
-    "XAU_B": {
-      "slot": {
-        "etat": "OUVERT",
-        "preset": "intraday",
-        "signal_id": "375851c6-1463-46e3-b1b5-aec68fc69c32",
-        "direction": "SELL",
-        "entry": 3548.75,
-        "tp": 3498.0,
-        "sl": 3604.0,
-        "lot": 0.06,
-        "heure": "2026-12-30T08:47:21.404791",
-        "message_id": 801,
-        "derniere_alerte": null,
-        "heure_ouverture": "2026-12-30T09:54:17.445447",
-        "pe_signal": 3556.32
-      },
-      "message_id": 811,
-      "entry": 3548.75,
-      "exit": null,
-      "journal": true,
-      "sid": "375851c6-1463-46e3-b1b5-aec68fc69c32",
-      "direction": "SELL"
-    },
     "BTC_B": {
       "slot": {
         "etat": "OUVERT",
@@ -320,36 +297,11 @@
       "sid": "e931c671-eeb7-4dad-b31c-7dc21b3acf2d",
       "prysm_id": "e931c671-eeb7-4dad-b31c-7dc21b3acf2d",
       "direction": "SELL"
-    },
-    "BTC_C": {
-      "slot": {
-        "etat": "OUVERT",
-        "preset": "swing",
-        "signal_id": "07934bf4-becd-428f-8968-a787b4346c4c",
-        "direction": "SELL",
-        "entry": 49292.26,
-        "tp": 30385.0,
-        "sl": 56845.0,
-        "lot": 0.04,
-        "heure": "2026-12-09T12:46:42.919221",
-        "message_id": 419,
-        "heure_ouverture": "2026-12-09T12:47:16.847927",
-        "pe_signal": 49281.11,
-        "derniere_alerte": null
-      },
-      "message_id": 812,
-      "entry": 49292.26,
-      "exit": null,
-      "journal": true,
-      "sid": "07934bf4-becd-428f-8968-a787b4346c4c",
-      "direction": "SELL"
     }
   },
   "pauses": {
     "BTC_B": "2026-12-24T16:32:11.015550",
-    "XAU_B": "2026-12-30T14:32:27.602053",
-    "XAU_A": "2026-12-30T13:32:15.434202",
-    "BTC_C": "2026-12-30T16:02:28.141692"
+    "XAU_A": "2026-12-30T13:32:15.434202"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
@@ -365,7 +317,9 @@
     "214782e9-c89e-4b84-91be-6d43376a6614",
     "ee3f6ffc-9f11-4ed8-a891-483c19c91716",
     "e31789a3-9a9a-4cbd-8ef1-17172cd11729",
-    "d32b0258-535b-4d5d-977e-b86927c7a721"
+    "d32b0258-535b-4d5d-977e-b86927c7a721",
+    "07934bf4-becd-428f-8968-a787b4346c4c",
+    "375851c6-1463-46e3-b1b5-aec68fc69c32"
   ],
   "journal_a_cloturer": [],
   "journal_pe": [],
