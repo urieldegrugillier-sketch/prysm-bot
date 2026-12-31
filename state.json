@@ -108,16 +108,16 @@
       "derniere_alerte": null
     },
     "BTC_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "3af2d252-9d95-46c2-ad82-be874f93edfd",
-      "direction": "BUY",
-      "entry": 50832.61,
-      "tp": 51845.0,
-      "sl": 49980.0,
-      "lot": 0.28,
-      "heure": "2026-12-31T12:02:33.557444",
-      "message_id": 852,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -154,8 +154,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-31T12:44:24.452733",
-      "pe_signal": 50915.34
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "BTC_B": {
       "etat": "LIBRE",
@@ -213,23 +213,24 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "scalping",
-        "signal_id": "80e1c466-a264-4c44-84c7-a7fb8d95379a",
+        "signal_id": "3af2d252-9d95-46c2-ad82-be874f93edfd",
         "direction": "BUY",
-        "entry": 49731.56,
-        "tp": 50145.0,
-        "sl": 49180.0,
-        "lot": 0.55,
-        "heure": "2026-12-27T12:32:16.421910",
-        "message_id": 771,
+        "entry": 50832.61,
+        "tp": 51845.0,
+        "sl": 49980.0,
+        "lot": 0.28,
+        "heure": "2026-12-31T12:02:33.557444",
+        "message_id": 852,
         "derniere_alerte": null,
-        "heure_ouverture": "2026-12-27T14:21:16.848217",
-        "pe_signal": 49664.8
+        "heure_ouverture": "2026-12-31T12:44:24.452733",
+        "pe_signal": 50915.34
       },
-      "message_id": 776,
-      "entry": 49731.56,
-      "exit": null,
+      "message_id": 858,
+      "entry": 50832.61,
+      "exit": 49980.0,
       "journal": true,
-      "sid": "80e1c466-a264-4c44-84c7-a7fb8d95379a",
+      "sid": "3af2d252-9d95-46c2-ad82-be874f93edfd",
+      "prysm_id": "3af2d252-9d95-46c2-ad82-be874f93edfd",
       "direction": "BUY"
     },
     "BTC_B": {
@@ -258,7 +259,8 @@
     }
   },
   "pauses": {
-    "BTC_B": "2026-12-31T08:32:15.565727"
+    "BTC_B": "2026-12-31T08:32:15.565727",
+    "BTC_A": "2026-12-31T16:31:59.580873"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
