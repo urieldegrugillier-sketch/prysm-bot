@@ -60,16 +60,16 @@
       "pe_signal": 3516.16
     },
     "XAU_B": {
-      "etat": "OUVERT",
-      "preset": "intraday",
-      "signal_id": "375851c6-1463-46e3-b1b5-aec68fc69c32",
-      "direction": "SELL",
-      "entry": 3548.75,
-      "tp": 3498.0,
-      "sl": 3604.0,
-      "lot": 0.06,
-      "heure": "2026-12-30T08:47:21.404791",
-      "message_id": 801,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "d8977b5a-3cbe-44d5-b6a3-ff62c25d4d03",
         "42d73a90-d849-44da-83e3-b8b3da70402f",
@@ -83,8 +83,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-30T09:54:17.445447",
-      "pe_signal": 3556.32
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "XAU_C": {
       "etat": "OUVERT",
@@ -155,16 +155,16 @@
       "pe_signal": null
     },
     "BTC_B": {
-      "etat": "OUVERT",
-      "preset": "intraday",
-      "signal_id": "0e2cf275-4f3a-412d-bbff-e62b18c68a50",
-      "direction": "SELL",
-      "entry": 48287.39,
-      "tp": 46780.0,
-      "sl": 49640.0,
-      "lot": 0.21,
-      "heure": "2026-12-28T09:32:08.998427",
-      "message_id": 787,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "3612eb57-ae92-4178-bd59-6e82e6a796eb",
         "00da6d8a-b81d-48c3-b794-6c41ccfa34d3",
@@ -181,9 +181,9 @@
         "0e2cf275-4f3a-412d-bbff-e62b18c68a50"
       ],
       "anciennes_alertes": {},
-      "heure_ouverture": "2026-12-28T09:38:58.793597",
+      "heure_ouverture": null,
       "derniere_alerte": null,
-      "pe_signal": 48366.16
+      "pe_signal": null
     },
     "BTC_C": {
       "etat": "OUVERT",
@@ -256,28 +256,54 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "intraday",
-        "signal_id": "2428501c-78b8-47c5-9b28-bae19f9df62e",
+        "signal_id": "0e2cf275-4f3a-412d-bbff-e62b18c68a50",
         "direction": "SELL",
-        "entry": 46261.16,
-        "tp": 43840.0,
-        "sl": 48750.0,
-        "lot": 0.12,
-        "heure": "2026-12-23T14:47:22.268041",
-        "message_id": 719,
-        "heure_ouverture": "2026-12-23T15:25:46.996953",
+        "entry": 48287.39,
+        "tp": 46780.0,
+        "sl": 49640.0,
+        "lot": 0.21,
+        "heure": "2026-12-28T09:32:08.998427",
+        "message_id": 787,
+        "heure_ouverture": "2026-12-28T09:38:58.793597",
         "derniere_alerte": null,
-        "pe_signal": 46564.64
+        "pe_signal": 48366.16
       },
-      "message_id": 749,
-      "entry": 46261.16,
-      "exit": 48750.0,
+      "message_id": 835,
+      "entry": 48287.39,
+      "exit": 49640.0,
       "journal": true,
-      "sid": "2428501c-78b8-47c5-9b28-bae19f9df62e",
-      "prysm_id": "2428501c-78b8-47c5-9b28-bae19f9df62e",
+      "sid": "0e2cf275-4f3a-412d-bbff-e62b18c68a50",
+      "prysm_id": "0e2cf275-4f3a-412d-bbff-e62b18c68a50",
+      "direction": "SELL"
+    },
+    "XAU_B": {
+      "slot": {
+        "etat": "OUVERT",
+        "preset": "intraday",
+        "signal_id": "375851c6-1463-46e3-b1b5-aec68fc69c32",
+        "direction": "SELL",
+        "entry": 3548.75,
+        "tp": 3498.0,
+        "sl": 3604.0,
+        "lot": 0.06,
+        "heure": "2026-12-30T08:47:21.404791",
+        "message_id": 801,
+        "derniere_alerte": null,
+        "heure_ouverture": "2026-12-30T09:54:17.445447",
+        "pe_signal": 3556.32
+      },
+      "message_id": 836,
+      "entry": 3548.75,
+      "exit": null,
+      "journal": true,
+      "sid": "375851c6-1463-46e3-b1b5-aec68fc69c32",
       "direction": "SELL"
     }
   },
-  "pauses": {},
+  "pauses": {
+    "BTC_B": "2026-12-31T08:32:15.565727",
+    "XAU_B": "2026-12-31T08:32:27.468258"
+  },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
