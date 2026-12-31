@@ -89,21 +89,21 @@
       "pe_signal": 3556.32
     },
     "XAU_C": {
-      "etat": "OUVERT",
-      "preset": "swing",
-      "signal_id": "1cacb0ca-a1ab-4565-9876-b8db58d5ddac",
-      "direction": "SELL",
-      "entry": 3778.86,
-      "tp": 3150.0,
-      "sl": 4032.0,
-      "lot": 0.01,
-      "heure": "2026-12-10T12:03:44.908736",
-      "message_id": 442,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "1cacb0ca-a1ab-4565-9876-b8db58d5ddac"
       ],
-      "heure_ouverture": "2026-12-10T12:04:12.096963",
-      "pe_signal": 3779.69,
+      "heure_ouverture": null,
+      "pe_signal": null,
       "anciennes_alertes": {},
       "derniere_alerte": null
     },
@@ -236,23 +236,23 @@
       "slot": {
         "etat": "OUVERT",
         "preset": "swing",
-        "signal_id": null,
+        "signal_id": "1cacb0ca-a1ab-4565-9876-b8db58d5ddac",
         "direction": "SELL",
-        "entry": 3636.05,
-        "tp": 3075.0,
-        "sl": 3848.0,
+        "entry": 3778.86,
+        "tp": 3150.0,
+        "sl": 4032.0,
         "lot": 0.01,
-        "heure": "2026-12-04T13:59:37.109203",
-        "message_id": null,
-        "heure_ouverture": "2026-12-04T13:59:37.109220",
-        "pe_signal": null,
+        "heure": "2026-12-10T12:03:44.908736",
+        "message_id": 442,
+        "heure_ouverture": "2026-12-10T12:04:12.096963",
+        "pe_signal": 3779.69,
         "derniere_alerte": null
       },
-      "message_id": 345,
-      "entry": 3636.05,
+      "message_id": 853,
+      "entry": 3778.86,
       "exit": null,
       "journal": true,
-      "sid": "42d73a90-d849-44da-83e3-b8b3da70402f",
+      "sid": "1cacb0ca-a1ab-4565-9876-b8db58d5ddac",
       "direction": "SELL"
     },
     "BTC_B": {
@@ -281,7 +281,8 @@
     }
   },
   "pauses": {
-    "BTC_B": "2026-12-31T08:32:15.565727"
+    "BTC_B": "2026-12-31T08:32:15.565727",
+    "XAU_C": "2026-12-31T15:16:31.273800"
   },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
