@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 933358919,
+  "telegram_offset": 933358920,
   "slots": {
     "XAU_A": {
       "etat": "OUVERT",
@@ -108,16 +108,16 @@
       "derniere_alerte": null
     },
     "BTC_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "3af2d252-9d95-46c2-ad82-be874f93edfd",
-      "direction": "BUY",
-      "entry": 50832.61,
-      "tp": 51845.0,
-      "sl": 49980.0,
-      "lot": 0.28,
-      "heure": "2026-12-31T12:02:33.557444",
-      "message_id": 852,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -154,8 +154,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2026-12-31T12:44:24.452733",
-      "pe_signal": 50915.34
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "BTC_B": {
       "etat": "LIBRE",
