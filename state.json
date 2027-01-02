@@ -108,16 +108,16 @@
       "derniere_alerte": null
     },
     "BTC_A": {
-      "etat": "OUVERT",
-      "preset": "scalping",
-      "signal_id": "bb97dfe7-655c-4287-bdf9-f8d37a11840d",
-      "direction": "SELL",
-      "entry": 47169.68,
-      "tp": 46380.0,
-      "sl": 47875.0,
-      "lot": 0.35,
-      "heure": "2027-01-02T11:02:20.558478",
-      "message_id": 869,
+      "etat": "LIBRE",
+      "preset": null,
+      "signal_id": null,
+      "direction": null,
+      "entry": null,
+      "tp": null,
+      "sl": null,
+      "lot": null,
+      "heure": null,
+      "message_id": null,
       "signaux_connus": [
         "72ed20ca-b2ea-41ca-a0a8-d74fcc45b1b1",
         "1634f62e-078d-442f-805b-78581b10e4ba",
@@ -155,8 +155,8 @@
       ],
       "anciennes_alertes": {},
       "derniere_alerte": null,
-      "heure_ouverture": "2027-01-02T11:31:02.236276",
-      "pe_signal": 47123.94
+      "heure_ouverture": null,
+      "pe_signal": null
     },
     "BTC_B": {
       "etat": "LIBRE",
@@ -233,9 +233,35 @@
       "journal": true,
       "sid": "7a06087e-f318-4b08-ac35-7042c19a2e8d",
       "direction": "SELL"
+    },
+    "BTC_A": {
+      "slot": {
+        "etat": "OUVERT",
+        "preset": "scalping",
+        "signal_id": "bb97dfe7-655c-4287-bdf9-f8d37a11840d",
+        "direction": "SELL",
+        "entry": 47169.68,
+        "tp": 46380.0,
+        "sl": 47875.0,
+        "lot": 0.35,
+        "heure": "2027-01-02T11:02:20.558478",
+        "message_id": 869,
+        "derniere_alerte": null,
+        "heure_ouverture": "2027-01-02T11:31:02.236276",
+        "pe_signal": 47123.94
+      },
+      "message_id": 873,
+      "entry": 47169.68,
+      "exit": 46380.0,
+      "journal": true,
+      "sid": "bb97dfe7-655c-4287-bdf9-f8d37a11840d",
+      "prysm_id": "bb97dfe7-655c-4287-bdf9-f8d37a11840d",
+      "direction": "SELL"
     }
   },
-  "pauses": {},
+  "pauses": {
+    "BTC_A": "2027-01-02T16:01:53.324213"
+  },
   "journal_a_rouvrir": [],
   "signaux_ignores": [
     "de904329-9049-4e47-9f1b-d23983854830",
